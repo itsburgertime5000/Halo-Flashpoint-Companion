@@ -24,6 +24,9 @@
 <link rel="manifest" href="site.webmanifest">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0a1523"><title>Halo: Flashpoint | Game Companion</title><style>
 :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#e8f2fa;background:#070e1a}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 7% 0%,#1e4356 0%,transparent 44%),radial-gradient(ellipse at 95% 65%,#19263d 0%,transparent 48%),#070e1a}a{touch-action:manipulation}.shell{max-width:1080px;padding:24px 18px 64px;margin:0 auto}.eyebrow{font-size:11px;font-weight:900;letter-spacing:.21em;color:#74e3e9}.hero{padding:44px 6px 32px;max-width:780px}.hero h1{font-weight:950;letter-spacing:-.065em;font-size:clamp(43px,8vw,80px);line-height:.97;margin:13px 0 20px}.hero h1 span{color:#8de6da}.hero p{color:#adc1d1;line-height:1.7;font-size:15px;max-width:620px}.stats{display:flex;gap:9px;flex-wrap:wrap;margin-top:23px}.stat{border:1px solid #314f5f;border-radius:30px;padding:8px 12px;font-size:11px;font-weight:800;color:#b4cad8;background:#122436}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;margin:20px 0}.mode{position:relative;border-radius:19px;overflow:hidden;background:#102030;border:1px solid #315063;min-width:0;transition:transform .2s,border-color .2s}.mode:hover{transform:translateY(-3px);border-color:#74c4d3}.visual{height:225px;position:relative;overflow:hidden;background-size:cover;background-position:center}.visual::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#102030 0%,#0c1b2890 52%,#07142233)}.visual .tag{position:absolute;z-index:1;top:16px;left:18px;border:1px solid #80cbd099;background:#0b2534c9;padding:8px 11px;border-radius:9px;color:#baf8ed;font-size:11px;font-weight:900;letter-spacing:.09em}.mode:nth-child(2) .visual{background-position:55% 42%}.mode-content{padding:7px 22px 23px}.mode h2{font-size:27px;letter-spacing:-.05em;margin:0 0 7px}.mode p{font-size:13px;line-height:1.65;color:#a8c0d0;min-height:43px;margin:0 0 18px}.features{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:19px}.features span{font-size:10px;padding:6px 9px;border-radius:6px;background:#203647;border:1px solid #365064;color:#bfcede}.launch{display:flex;justify-content:space-between;align-items:center;text-decoration:none;border-radius:10px;padding:13px 15px;background:linear-gradient(90deg,#78d9e4,#a2f0cf);color:#09212b;font-size:13px;font-weight:950;gap:9px}.launch:hover{filter:brightness(1.1)}.foot{border-top:1px solid #2d4354;color:#829db0;font-size:12px;line-height:1.7;padding:25px 4px 0;margin-top:28px}@media(max-width:700px){.shell{padding:14px 12px 44px}.grid{grid-template-columns:1fr}.hero{padding:28px 3px 20px}.hero p{font-size:14px}.visual{height:200px}.mode p{min-height:0}}
+
+/* Meet & Play 2 badge: shown only on the two Husky modes. */
+.features .event-tag{background:#682432;border-color:#d15b6b;color:#ffdde1;font-weight:950;letter-spacing:.07em}
 /* Unified Halo companion navigation */
 .site-nav{position:relative;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid #36556b;background:rgba(9,22,36,.94);border-radius:14px;padding:9px 12px;margin:0 0 22px;box-shadow:0 10px 30px #0003;backdrop-filter:blur(8px)}
 .site-brand{font-size:11px;font-weight:950;color:#d5f9f4;text-decoration:none;letter-spacing:.09em;display:flex;align-items:center;gap:8px}
@@ -55,7 +58,7 @@ button{min-height:42px}
     <div class="visual slideshow-visual generator-visual" data-slideshow="generator" aria-hidden="true">
       <div class="slide-layer active" style="background-image:url('assets/halo-scene-1.webp')"></div>
       <div class="slide-layer" style="background-image:url('assets/halo-scene-2.webp')"></div>
-      <span class="tag">OPERATION 01 / DEFENCE</span>
+      
     </div>
     <div class="mode-content">
       <h2>Generator Raid</h2>
@@ -68,19 +71,19 @@ button{min-height:42px}
     <div class="visual slideshow-visual oddball-visual" data-slideshow="oddball" aria-hidden="true">
       <div class="slide-layer active" style="background-image:url('assets/oddball-scene-1.webp')"></div>
       <div class="slide-layer" style="background-image:url('assets/oddball-scene-2.webp')"></div>
-      <span class="tag">OPERATION 02 / OBJECTIVE</span>
+      
     </div>
     <div class="mode-content">
       <h2>Husky Oddball: Reloaded</h2>
       <p>Capture the Oddball and control the arena. Track possession, scoring Activations, combat bonuses and the live Oddball location.</p>
-      <div class="features"><span>6 rounds</span><span>Oddball possession</span><span>Item spawns</span></div>
+      <div class="features"><span>6 rounds</span><span>Oddball possession</span><span>Item spawns</span><span class="event-tag">M&amp;P2</span></div>
       <span class="launch">OPEN HUSKY ODDBALL <span aria-hidden="true">↗</span></span>
     </div>
   </a>
 
   <a class="mode mode-link" href="husky-king-of-the-hill.html" aria-label="Open Husky King of the Hill game mode">
-    <div class="visual slideshow-visual koth-visual" data-slideshow="koth" aria-hidden="true"><div class="slide-layer active" style="background-image:url('assets/koth-scene-1.webp')"></div><div class="slide-layer" style="background-image:url('assets/koth-scene-2.webp')"></div><span class="tag">OPERATION 03 / HILL CONTROL</span></div>
-    <div class="mode-content"><h2>Husky King of the Hill</h2><p>Capture five rotating hills. Track flag control, end-round hill scoring and combat Victory Points.</p><div class="features"><span>5 rounds</span><span>Rotating hills</span><span>Capture +5 VP</span></div><span class="launch">OPEN KING OF THE HILL <span aria-hidden="true">↗</span></span></div>
+    <div class="visual slideshow-visual koth-visual" data-slideshow="koth" aria-hidden="true"><div class="slide-layer active" style="background-image:url('assets/koth-scene-1.webp')"></div><div class="slide-layer" style="background-image:url('assets/koth-scene-2.webp')"></div></div>
+    <div class="mode-content"><h2>Husky King of the Hill</h2><p>Capture five rotating hills. Track flag control, end-round hill scoring and combat Victory Points.</p><div class="features"><span>5 rounds</span><span>Rotating hills</span><span>Capture +5 VP</span><span class="event-tag">M&amp;P2</span></div><span class="launch">OPEN KING OF THE HILL <span aria-hidden="true">↗</span></span></div>
   </a>
 </section></main><script>
 (()=>{'use strict';
