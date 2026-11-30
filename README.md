@@ -63,3 +63,17 @@ The homepage eyebrow reads **HALO FLASHPOINT**. All pages reference the provided
 ## Social link preview (v16)
 
 All four HTML pages now include Open Graph and Twitter Card metadata. Upload `share-preview.jpg` to the same folder as `index.html` when publishing via GitHub Pages, and keep `site.webmanifest` and `assets/`. The absolute URLs are set to `https://itsburgertime5000.github.io/Halo-Flashpoint-Game-Companion/`. Sharing previews may be cached by apps.
+
+## v18 — Meet & Play badge & share preview fixes
+
+- **M&P2** feature chips on Husky Oddball and King of the Hill now render red, even if an older shared stylesheet is cached.
+- A versioned **share-preview-v18.jpg** (1200×630 JPEG) is referenced via static Open Graph and Twitter metadata on all four pages. The original `share-preview.jpg` is retained for backward compatibility.
+- Deploy **the contents of this directory** to the GitHub Pages publishing directory. Keep `index.html`, the mode pages, `shared-theme.css`, both sharing images, and `assets/` together.
+
+### Verify previews after deployment
+
+1. Open your public website and directly open `https://itsburgertime5000.github.io/Halo-Flashpoint-Game-Companion/share-preview-v18.jpg`. Both must load from the public web (not a local HTML file).
+2. Use View Source on the public page to verify `og:image` references `share-preview-v18.jpg` and `og:url` is the correct actual website URL. A `<meta>` tag visible only after browser JavaScript executes is not enough; this site has the tags in raw HTML.
+3. Test sending `https://itsburgertime5000.github.io/Halo-Flashpoint-Game-Companion/?preview=v18` to Discord or Telegram to request a new crawl of a distinct URL. This may bypass URL caching but is not guaranteed; chat-app crawling is outside the site's control.
+4. If your actual GitHub Pages URL differs from the URL above (for example, you configured a custom domain), update the absolute `og:url`, `og:image`, `og:image:secure_url`, `og:image:url`, `twitter:image`, and canonical URLs on all pages.
+5. Confirm Discord has embeds enabled for the channel. Telegram previews can depend on client and cached preview settings.

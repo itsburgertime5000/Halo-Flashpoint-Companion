@@ -216,3 +216,15 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,
   text-shadow:0 1px 3px #112436!important;
 }
 .tile.hf-container-tile.hf-stacked-tile{box-shadow:inset 0 2px 0 #8aa9bd,inset 0 -2px 0 #344b62!important}
+
+
+/* Meet & Play 2: explicit, high-specificity override for the global feature chip rules. */
+.mode-link .features span.event-tag,
+.mode-link .features span.event-tag:where(:hover,:focus) {
+  background: linear-gradient(135deg,#9d283c,#671b2e) !important;
+  border: 1px solid #f07a88 !important;
+  color: #fff0f2 !important;
+  box-shadow: inset 0 1px 0 #ffffff19, 0 0 0 1px #570e1b33 !important;
+  font-weight: 950 !important;
+  letter-spacing: .06em !important;
+}
