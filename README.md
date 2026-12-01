@@ -77,3 +77,10 @@ All four HTML pages now include Open Graph and Twitter Card metadata. Upload `sh
 3. Test sending `https://itsburgertime5000.github.io/Halo-Flashpoint-Game-Companion/?preview=v18` to Discord or Telegram to request a new crawl of a distinct URL. This may bypass URL caching but is not guaranteed; chat-app crawling is outside the site's control.
 4. If your actual GitHub Pages URL differs from the URL above (for example, you configured a custom domain), update the absolute `og:url`, `og:image`, `og:image:secure_url`, `og:image:url`, `twitter:image`, and canonical URLs on all pages.
 5. Confirm Discord has embeds enabled for the channel. Telegram previews can depend on client and cached preview settings.
+
+
+## Included modes
+- `generator-raid.html`
+- `husky-oddball.html`
+- `husky-king-of-the-hill.html`
+- `husky-strongholds.html`
