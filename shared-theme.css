@@ -280,3 +280,6 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,
   font-weight: 900;
 }
 .score-quick button:hover:not(:disabled) { background: #345064; }
+
+.subtitle:has(.page-tag) { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.page-tag{display:inline-flex;align-items:center;justify-content:center;padding:5px 9px;border-radius:999px;background:#922738;color:#fff2f4;border:1px solid #f17b8c;font-size:11px;font-weight:950;letter-spacing:.08em}
