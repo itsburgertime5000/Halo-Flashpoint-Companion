@@ -175,23 +175,16 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,
 .tactical-map-panel .tile.has-corner {
   background:#293c50;
 }
-#raid-grid .tile .tactical-wall,
-.tactical-map-panel .tile .tactical-wall {
-  position:absolute;z-index:1;inset:auto;width:77%;height:77%;
-  border:0;pointer-events:none;opacity:.35;box-shadow:none;
+.tile .tactical-wall {
+  position: absolute;
+  inset: 4%;
+  z-index: 1;
+  background: url("assets/unsc-l-wall.png") center / contain no-repeat;
+  pointer-events: none;
 }
-#raid-grid .tile .tactical-wall.bottom-left,
-.tactical-map-panel .tile .tactical-wall.bottom-left {
-  left:8%;bottom:8%;border-left:2px solid #91a7b9;border-bottom:2px solid #91a7b9;
-}
-#raid-grid .tile .tactical-wall.bottom-right,
-.tactical-map-panel .tile .tactical-wall.bottom-right {
-  right:8%;bottom:8%;border-right:2px solid #91a7b9;border-bottom:2px solid #91a7b9;
-}
-#raid-grid .tile .tactical-wall.top-right,
-.tactical-map-panel .tile .tactical-wall.top-right {
-  right:8%;top:8%;border-top:2px solid #91a7b9;border-right:2px solid #91a7b9;
-}
+.tile .tactical-wall.bottom-right { transform: rotate(-90deg); }
+.tile .tactical-wall.top-right { transform: rotate(180deg); }
+.tile .tactical-wall.top-left { transform: rotate(90deg); }
 
 /* v9: third game mode and compact four-way navigation */
 @media(min-width:940px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.mode .visual{height:192px!important}.mode-link .mode-content{padding:14px 16px 18px!important}.mode-link .mode-content h2{font-size:22px!important}.mode-link .mode-content p{min-height:85px!important}}
