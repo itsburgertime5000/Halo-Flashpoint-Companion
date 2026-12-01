@@ -109,11 +109,6 @@ button,select,input,textarea{font:inherit;touch-action:manipulation;-webkit-tap-
   position:absolute;top:2px;right:2px;bottom:auto;left:auto;z-index:8;
   display:flex;align-items:center;justify-content:center;
 }
-.tactical-map-panel .tile.has-item::before{
-  content:"";position:absolute;inset:1px;border:2px solid #f3c84f;
-  border-radius:2px;pointer-events:none;z-index:7;
-  box-shadow:inset 0 0 0 1px #171c2366;
-}
 
 /* Unified Halo companion navigation */
 .site-nav{position:relative;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid #36556b;background:rgba(9,22,36,.94);border-radius:14px;padding:9px 12px;margin:0 0 22px;box-shadow:0 10px 30px #0003;backdrop-filter:blur(8px)}
@@ -130,7 +125,7 @@ button{min-height:42px}
 
 </style>
 <link rel="stylesheet" href="shared-theme.css?v=511ed961">
-<link rel="stylesheet" href="item-spawn.css">
+<link rel="stylesheet" href="item-spawn.css?v=ea611d26">
 </head>
 <body>
 <main class="shell" id="main-app">
@@ -205,7 +200,7 @@ function buildMap(){
   const cell=label(x,y),has=cell===state.ball,n=counts[cell]||0;
   const red=RED_DEPLOY.has(cell),blue=BLUE_DEPLOY.has(cell);
   const weapon=HUSKY_WEAPONS.has(cell);
-  const cls=['tile',red?'zone-red':'',blue?'zone-blue':'',HUSKY_CORNERS.has(cell)?'has-corner':'',has?'has-ball':'',n?'has-item':''].filter(Boolean).join(' ');
+  const cls=['tile',red?'zone-red':'',blue?'zone-blue':'',HUSKY_CORNERS.has(cell)?'has-corner':'',has?'has-ball':''].filter(Boolean).join(' ');
   const wall=HUSKY_CORNERS.has(cell)?`<img class="tactical-wall ${cell==='F3'?'top-right':'bottom-left'}" src="assets/unsc-l-wall.png" alt="" draggable="false">`:'';
   const drop=weapon?'<span class="weapon-drop">W</span>':'';
   const oddball=has?`<span class="oddmark ${state.holder?'held':''}" aria-label="Oddball">☠</span>`:'';
