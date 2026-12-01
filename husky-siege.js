@@ -108,9 +108,14 @@ $('place').onclick = () => {
 };
 $('cancel').onclick = () => { placement = null; render(); };
 
+const blue = new Set(['A6','A7','A8','B8']);
+const red = new Set(['H6','H7','G8','H8']);
+const itemSpawner = createItemSpawner({
+  current: () => game, change: act, log: text => game.log.unshift(text),
+  forbidden: cell => blue.has(cell) || red.has(cell),
+  respawns: new Set(['A3', 'H3', 'A4', 'H4', 'B8', 'G8'])
+});
 function renderMap() {
-  const blue = new Set(['A6','A7','A8','B8']);
-  const red = new Set(['H6','H7','G8','H8']);
   $('siege-grid').innerHTML = cells.map(cell => {
     const range = cell === 'D2' ? '1–4' : cell === 'E2' ? '5–8' : '';
     const zone = teams.find(team => goals[team] === cell);
@@ -118,7 +123,7 @@ function renderMap() {
     if (blue.has(cell)) classes.push('blue-deploy');
     if (red.has(cell)) classes.push('red-deploy');
     if (range) classes.push('spawn');
-    let art = terrain.artwork(cell);
+    let art = terrain.artwork(cell) + itemTokenMarker((game.items || []).filter(item => item === cell).length);
     if (walls[cell]) art += '<img class="tactical-wall ' + walls[cell] + '" src="assets/unsc-l-wall.png" alt="L-wall">';
     if (range) art += '<span class="spawn-range">' + range + '</span>';
     if (weapons.has(cell)) art += '<span class="weapon">W</span>';
@@ -128,6 +133,7 @@ function renderMap() {
   }).join('');
 }
 function render() {
+  itemSpawner.render(game.ended);
   $('round-title').textContent = 'ROUND ' + game.round + ' / 5 · FLAG RECOVERY';
   $('status').textContent = !game.ended ? '● IN PROGRESS' : game.red === game.blue ? 'DRAW' :
     (game.red > game.blue ? 'RED' : 'BLUE') + ' VICTORY';
