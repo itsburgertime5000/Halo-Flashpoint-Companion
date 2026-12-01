@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Social sharing preview: Open Graph / Twitter -->
+<meta name="description" content="Retrieve the flag, track its carrier and score deposits in a five-round Husky Siege match.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Halo: Flashpoint Companion">
+<meta property="og:title" content="Husky Siege | Halo: Flashpoint Companion">
+<meta property="og:description" content="Retrieve the flag, track its carrier and score deposits in a five-round Husky Siege match.">
+<meta property="og:url" content="https://itsburgertime5000.github.io/Halo-Flashpoint-Game-Companion/husky-siege.html">
+<link rel="canonical" href="https://itsburgertime5000.github.io/Halo-Flashpoint-Game-Companion/husky-siege.html">
+<meta property="og:image" content="https://itsburgertime5000.github.io/Halo-Flashpoint-Game-Companion/share-preview-v18.jpg">
+<meta property="og:image:secure_url" content="https://itsburgertime5000.github.io/Halo-Flashpoint-Game-Companion/share-preview-v18.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="UNSC-themed Halo Flashpoint Companion sharing thumbnail">
+<meta property="og:image:url" content="https://itsburgertime5000.github.io/Halo-Flashpoint-Game-Companion/share-preview-v18.jpg">
+<meta name="twitter:image:alt" content="UNSC-themed Halo Flashpoint Companion sharing thumbnail">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Husky Siege | Halo: Flashpoint Companion">
+<meta name="twitter:description" content="Retrieve the flag, track its carrier and score deposits in a five-round Husky Siege match.">
+<meta name="twitter:image" content="https://itsburgertime5000.github.io/Halo-Flashpoint-Game-Companion/share-preview-v18.jpg">
+
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1523">
+<title>Husky Siege | Halo: Flashpoint Companion</title>
+<link rel="stylesheet" href="husky-mission.css">
+<link rel="stylesheet" href="shared-theme.css?v=511ed961">
+<style>
+.flag-actions {display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#siege-grid .tile {cursor:default}
+.tile.spawn {background:#e4bb31;color:#182231}
+.tile.spawn .coord {color:#182231}
+.spawn-range {font-weight:900;font-size:clamp(9px,1.8vw,15px)}
+.flag-marker {position:absolute;right:1px;bottom:1px;background:#fff2a8;color:#212531;border-radius:4px;padding:0 3px}
+.goal {font-size:clamp(12px,3vw,24px);font-weight:900}
+.goal.red {color:#ff8596}.goal.blue {color:#75cbff}
+</style></head>
+<body>
+<main class="shell" id="main-app">
+<nav class="site-nav" aria-label="Game modes"><a class="site-brand" href="index.html"><b>✦</b> HALO: FLASHPOINT · COMPANION</a><div class="site-links"><a href="index.html">Home</a><a href="generator-raid.html">Generator Raid</a><a href="husky-oddball.html">Husky Oddball</a><a href="husky-king-of-the-hill.html">King of the Hill</a><a href="husky-strongholds.html">Strongholds</a><a href="husky-siege.html" aria-current="page">Siege</a></div></nav>
+<header class="top"><div><h1>HUSKY <span>SIEGE</span></h1><div class="subtitle">Halo: Flashpoint · Capture the flag · 5 rounds · First to 30 VP</div></div><div class="top-actions"><button class="smallbtn map-open" id="open-map" type="button" aria-controls="map-panel" aria-expanded="false">▦ Open Map</button><button class="smallbtn" id="undo" type="button">↶ Undo</button><button class="smallbtn" id="reset" type="button">New Game</button></div></header>
+<section class="mission"><div><div class="mission-title" id="round-title">ROUND 01 / 05 · FLAG RECOVERY</div><div class="mission-sub" id="mission-hint">Return the flag to your scoring zone for 6 VP.</div></div><div class="mission-actions"><div class="status" id="status">● IN PROGRESS</div><button class="roundbtn" id="end-round" type="button">END ROUND →</button></div></section>
+<div id="notice" role="status" aria-live="polite"></div>
+<section class="scoring" aria-label="Team Victory Points">
+<article class="score red"><div class="score-title">RED FIRETEAM <small>30 VP TO WIN</small></div><div class="score-num"><span id="red-vp">0</span><small> VP</small></div><div class="score-bar"><i id="red-meter" style="width:0%"></i></div><div class="score-quick"><button type="button" data-team="red" data-delta="1">+1 VP</button><button type="button" data-team="red" data-delta="-1">−1 VP</button></div></article>
+<article class="score blue"><div class="score-title">BLUE FIRETEAM <small>30 VP TO WIN</small></div><div class="score-num"><span id="blue-vp">0</span><small> VP</small></div><div class="score-bar"><i id="blue-meter" style="width:0%"></i></div><div class="score-quick"><button type="button" data-team="blue" data-delta="1">+1 VP</button><button type="button" data-team="blue" data-delta="-1">−1 VP</button></div></article>
+</section>
+<section class="hill-layout">
+<article class="panel"><h2>Artifact / Flag</h2><p id="flag-status" role="status"></p>
+<div class="flag-actions" id="flag-actions"></div>
+<div id="landing" hidden><label id="landing-label" for="landing-cell">Destination cube</label> <select id="landing-cell"></select>
+<button class="smallbtn" id="place">Place flag</button> <button class="smallbtn" id="cancel">Cancel</button></div>
+</article>
+<article class="panel rules"><h2>Scenario rules</h2>
+<p>Roll a D8 at the start and after each scoring deposit. On 1–4 place the flag at D2, on 5–8 at E2. Only one flag is in play.</p>
+<p>A carrier may Advance or Sprint normally and cannot use a Ranged Weapon. At the end of its activation it may drop the flag. If Pinned or subject to Forced Movement, it keeps the flag.</p>
+<p>After killing the carrier in Assault, the attacker may steal the flag as a Pick-Up Weapon. After a ranged kill, scatter the flag from the carrier’s cube.</p>
+<p><strong>Flag weapon</strong> · Range CC · AP – · Smash (1)</p>
+<p>Deposit in your own scoring zone for 6 VP. Each enemy model killed earns 1 VP. Add achievement VP using the team score buttons. The match ends at 30 VP or after round five.</p></article></section>
+<div class="sectionhead"><span>MATCH LOG</span><i class="line"></i></div>
+<article class="panel"><ol id="log" class="log" aria-label="Match log"></ol></article></main>
+<div class="backdrop" id="map-backdrop" hidden></div>
+<aside class="sidebar" id="map-panel" aria-hidden="true" inert>
+<div class="sidebar-header"><h2>Husky Siege Map</h2><button class="close" id="close-map" aria-label="Close map">×</button></div>
+<div class="sidebar-scroll"><p class="maplead">Yellow marks the D8 spawn area. Return the flag to C8 for blue or F8 for red.</p>
+<div class="map-boardbox"><div class="map-boardframe"><div class="map-grid" id="siege-grid"></div>
+<div class="respawn"><span class="rpoint red left" aria-label="red respawn" style="grid-area:3 / 1 / span 1 / span 1">R</span>
+<span class="rpoint blue left" aria-label="blue respawn" style="grid-area:4 / 1 / span 1 / span 1">R</span>
+<span class="rpoint blue right" aria-label="blue respawn" style="grid-area:3 / 8 / span 1 / span 1">R</span>
+<span class="rpoint red right" aria-label="red respawn" style="grid-area:4 / 8 / span 1 / span 1">R</span>
+<span class="rpoint red bottom" aria-label="red respawn" style="grid-area:8 / 2 / span 1 / span 1">R</span>
+<span class="rpoint blue bottom" aria-label="blue respawn" style="grid-area:8 / 7 / span 1 / span 1">R</span>
+</div></div><div class="mapnotes">R · Respawn &nbsp; W · Weapon drop &nbsp; ⚑ · Scoring zone &nbsp; ◆ · Loose flag</div></div></div></aside>
+<script src="terrain.js"></script><script src="husky-siege.js"></script></body></html>

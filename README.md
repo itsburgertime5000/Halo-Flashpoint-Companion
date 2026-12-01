@@ -84,3 +84,4 @@ All four HTML pages now include Open Graph and Twitter Card metadata. Upload `sh
 - `husky-oddball.html`
 - `husky-king-of-the-hill.html`
 - `husky-strongholds.html`
+- `husky-siege.html` — Single-flag retrieval with D8 spawns and 6 VP deposits.
