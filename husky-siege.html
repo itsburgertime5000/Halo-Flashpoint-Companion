@@ -42,8 +42,8 @@
 .tile.spawn .coord {color:#182231}
 .spawn-range {font-weight:900;font-size:clamp(9px,1.8vw,15px)}
 .flag-marker {position:absolute;right:1px;bottom:1px;background:#fff2a8;color:#212531;border-radius:4px;padding:0 3px}
-.goal {font-size:clamp(12px,3vw,24px);font-weight:900}
-.goal.red {color:#ff8596}.goal.blue {color:#75cbff}
+.goal {width:72%;height:72%;object-fit:contain}
+.mapnotes .goal {width:1.4em;height:1.4em;vertical-align:middle}
 </style></head>
 <body>
 <main class="shell" id="main-app">
@@ -80,5 +80,5 @@
 <span class="rpoint red right" aria-label="red respawn" style="grid-area:4 / 8 / span 1 / span 1">R</span>
 <span class="rpoint red bottom" aria-label="red respawn" style="grid-area:8 / 2 / span 1 / span 1">R</span>
 <span class="rpoint blue bottom" aria-label="blue respawn" style="grid-area:8 / 7 / span 1 / span 1">R</span>
-</div></div><div class="mapnotes">R · Respawn &nbsp; W · Weapon drop &nbsp; ⚑ · Scoring zone &nbsp; ◆ · Loose flag</div></div></div></aside>
-<script src="terrain.js"></script><script src="husky-siege.js"></script></body></html>
+</div></div><div class="mapnotes">R · Respawn &nbsp; W · Weapon drop &nbsp; <img class="goal" src="assets/siege-flag-blue.svg" alt="Blue"> <img class="goal" src="assets/siege-flag-red.svg" alt="Red"> · Scoring zones &nbsp; ◆ · Loose flag</div></div></div></aside>
+<script src="terrain.js"></script><script src="husky-siege.js?v=flags"></script></body></html>

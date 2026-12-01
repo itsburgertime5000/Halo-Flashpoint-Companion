@@ -122,7 +122,7 @@ function renderMap() {
     if (walls[cell]) art += '<img class="tactical-wall ' + walls[cell] + '" src="assets/unsc-l-wall.png" alt="L-wall">';
     if (range) art += '<span class="spawn-range">' + range + '</span>';
     if (weapons.has(cell)) art += '<span class="weapon">W</span>';
-    if (zone) art += '<span class="goal ' + zone + '" title="' + zone + ' scoring zone">⚑</span>';
+    if (zone) art += `<img class="goal" src="assets/siege-flag-${zone}.svg" alt="${zone} scoring zone">`;
     if (game.flag.cell === cell) art += '<span class="flag-marker" title="Loose flag">◆</span>';
     return '<div class="' + classes.join(' ') + '" data-cell="' + cell + '"><span class="coord">' + cell + '</span>' + art + '</div>';
   }).join('');
