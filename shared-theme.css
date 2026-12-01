@@ -178,7 +178,9 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,
   position: absolute;
   inset: 4%;
   z-index: 1;
-  background: url("assets/unsc-l-wall.png") center / contain no-repeat;
+  width: 92%;
+  height: 92%;
+  object-fit: contain;
   pointer-events: none;
 }
 .tile .tactical-wall.bottom-right { transform: rotate(-90deg); }

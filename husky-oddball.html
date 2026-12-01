@@ -129,7 +129,7 @@ button,a,select,input{touch-action:manipulation;-webkit-tap-highlight-color:tran
 button{min-height:42px}
 
 </style>
-<link rel="stylesheet" href="shared-theme.css">
+<link rel="stylesheet" href="shared-theme.css?v=6df7b1cf">
 </head>
 <body>
 <main class="shell" id="main-app">
@@ -201,7 +201,7 @@ function buildMap(){
   const red=RED_DEPLOY.has(cell),blue=BLUE_DEPLOY.has(cell);
   const weapon=HUSKY_WEAPONS.has(cell);
   const cls=['tile',red?'zone-red':'',blue?'zone-blue':'',HUSKY_CORNERS.has(cell)?'has-corner':'',has?'has-ball':'',n?'has-item':''].filter(Boolean).join(' ');
-  const wall=HUSKY_CORNERS.has(cell)?`<span class="tactical-wall ${cell==='F3'?'top-right':'bottom-left'}" aria-hidden="true"></span>`:'';
+  const wall=HUSKY_CORNERS.has(cell)?`<img class="tactical-wall ${cell==='F3'?'top-right':'bottom-left'}" src="assets/unsc-l-wall.png" alt="" draggable="false">`:'';
   const drop=weapon?'<span class="weapon-drop">W</span>':'';
   const oddball=has?`<span class="oddmark ${state.holder?'held':''}" aria-label="Oddball">☠</span>`:'';
   const item=n?`<span class="itemmark" aria-label="${n} item tokens">${n}</span>`:'';
