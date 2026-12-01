@@ -259,3 +259,12 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,
   padding: 1px 2px;
   font: bold clamp(8px, 1.3vw, 11px)/1 sans-serif;
 }
+
+/* Leave the lower crate visible on both sides of the upper piece. */
+.tile .terrain-art + .terrain-art {
+  scale: 1 .74;
+  filter: drop-shadow(0 1px 1px #07131d);
+}
+.tile .terrain-art + .terrain-art.vertical {
+  scale: .74 1;
+}

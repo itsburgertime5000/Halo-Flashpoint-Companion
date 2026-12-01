@@ -28,8 +28,10 @@ function mapTerrain(horizontalCrates, verticalCrates, towers) {
     artwork(cell) {
       const layers = cells.get(cell);
       if (!layers) return '';
-      return '<span aria-hidden="true" class="terrain-art ' + layers.at(-1) +
-        '"></span><span aria-hidden="true" class="terrain-floor">+' + layers.length + '</span>';
+      const artwork = layers.map(layer =>
+        `<span aria-hidden="true" class="terrain-art ${layer}"></span>`
+      ).join('');
+      return artwork + `<span aria-hidden="true" class="terrain-floor">+${layers.length}</span>`;
     }
   };
 }
