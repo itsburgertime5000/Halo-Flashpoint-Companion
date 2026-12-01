@@ -228,3 +228,34 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,
   font-weight: 950 !important;
   letter-spacing: .06em !important;
 }
+
+/* Each crate tile shows one half of the same roof, including on rotated crates. */
+.tile .terrain-art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+}
+.tile .terrain-art.crate {
+  background-image: url("assets/unsc-crate.png");
+  background-size: 200% 100%;
+}
+.tile .terrain-art.second { background-position: right center; }
+.tile .terrain-art.vertical { transform: rotate(90deg); }
+.tile .terrain-art.tower {
+  background: url("assets/one-floor-tower.png") center / contain no-repeat;
+}
+.tile:has(.terrain-art) .coord { z-index: 4; text-shadow: 0 1px 2px black; }
+.tile .terrain-floor {
+  position: absolute;
+  bottom: 1px;
+  right: 1px;
+  z-index: 5;
+  pointer-events: none;
+  background: #132635;
+  color: white;
+  border: 1px solid #9bb2be;
+  border-radius: 3px;
+  padding: 1px 2px;
+  font: bold clamp(8px, 1.3vw, 11px)/1 sans-serif;
+}

@@ -148,7 +148,9 @@ button{min-height:42px}
 </main>
 <div class="backdrop" id="map-backdrop" hidden></div>
 <aside class="sidebar" id="map-panel" role="dialog" aria-modal="true" aria-label="Husky Oddball scenario map" aria-hidden="true" inert><div class="sidebar-header"><div><div class="eyebrow">TACTICAL OVERVIEW</div><h2>Husky Oddball Map</h2></div><button class="close" id="close-map" type="button" aria-label="Close map">✕</button></div><div class="sidebar-scroll"><div class="map-caption">8×8 tactical view reconstructed from the Husky Oddball: Reloaded scenario map. Use the controls below, then tap a cube to move the Oddball or remove an Item Token.</div><div class="map-section">MAP TAP FUNCTION</div><div class="board-toolbar"><div class="field"><label for="map-tool">MAP TAP ACTION</label><select class="select" id="map-tool"><option value="ball">Move Oddball marker</option><option value="remove">Pick up / remove one Item Token</option></select></div></div><div class="mini" id="map-action-status">Oddball at D5 · Select a tile to move the marker.</div><div class="map-section">ITEM TOKEN SETUP</div><div class="board-toolbar"><div class="field"><label for="spawn-mode">RANDOM DISTRIBUTION</label><select class="select" id="spawn-mode"><option value="official">Official D8 · duplicates allowed</option><option value="balanced">Balanced Tactical · house rule</option></select></div></div><div class="toolgrid"><button class="primary" type="button" id="spawn-eight">✦ SPAWN 8 ITEMS</button><button type="button" id="spawn-one">+ 1 ROUND ITEM</button><button type="button" id="clear-items">CLEAR ITEM MARKERS</button><button type="button" id="reset-oddball">RESET ODDBALL TO D5</button></div><div class="item-locations" id="items-list">No items spawned yet.</div><div class="map-detail" id="spawn-description">Roll one D8 for a column and one for a row for each token. Reroll both dice if a token lands in a deployment zone. Multiple items may share a cube.</div><div class="tactical-map-panel"><div class="tactical-map-head"><strong>ARENA // HUSKY ODDBALL</strong><span>8 × 8 · RELOADED</span></div><div class="map-board-wrap"><div class="board"><div class="cells" id="map-cells"></div></div><div class="map-edge" aria-label="Scenario respawn points"><span class="map-rpoint red top" style="left:43.75%" title="Red respawn above D1">R</span><span class="map-rpoint red left" style="top:43.75%" title="Red respawn beside A4">R</span><span class="map-rpoint blue right" style="top:56.25%" title="Blue respawn beside H5">R</span><span class="map-rpoint blue bottom" style="left:56.25%" title="Blue respawn below E8">R</span></div></div><div class="maplegend tactical-legend"><span class="legend-entry"><i class="legend-chip red"></i>Red deployment</span><span class="legend-entry"><i class="legend-chip blue"></i>Blue deployment</span><span class="legend-entry"><i class="legend-chip skull">☠</i>Oddball</span><span class="legend-entry"><i class="legend-chip weapon">W</i>Weapon Drop</span><span class="legend-entry"><i class="legend-chip unsc">U</i>UNSC terrain</span><span class="legend-entry"><i class="legend-chip respawn">R</i>Respawn point</span><span class="legend-entry"><i class="legend-chip item">2</i>Item count</span></div><div class="tactical-map-note"><b>Board setup:</b> Oddball starts at <b>D5</b> · Weapon Drops at <b>D3, F3, F5, C6</b> · Red respawns at D1/A4 edge · Blue respawns at H5/E8 edge.</div></div><div class="map-section">MAP &amp; SETUP NOTES</div><div class="map-detail"><strong>Original Oddball:</strong> D5. <strong>Weapon Drops:</strong> D3, F3, F5 and C6. <strong>Respawns:</strong> Red above D1 and left of A4; Blue right of H5 and below E8. Deployment cubes are coloured as shown on the scenario map. This board is a quick tactical reference, not a full movement or line-of-sight simulator.</div></div></aside>
+<script src="terrain.js"></script>
 <script>
+const terrain = mapTerrain(['D2','D7'], ['H3','A5'], ['G1','B8']);
 (()=>{'use strict';
 const KEY='halo_husky_oddball_reloaded_v1',ORIGIN='D5',maxVP=30,finalRound=6;
 const $=id=>document.getElementById(id);
@@ -189,28 +191,22 @@ function tileAction(cell){if(gameEnd())return;if($('map-tool').value==='remove')
 function roundEnd(){if(gameEnd())return;doAction(()=>{if(state.round===finalRound){state.ended=true;log('Round 6 ended. Compare scores; no tie-breaker is specified in the supplied scenario.');return}state.round++;state.ball=ORIGIN;state.holder=null;log(`Round ${state.round} begins. Oddball returns to D5.`);if(state.itemSetup){const cell=state.spawnMode==='balanced'?balancedExtra():officialPick();state.items.push(cell);log(`Round ${state.round} replenishment: +1 Item Token at ${cell}.`)}else log(`Round ${state.round}: remember to place 1 replenishment Item Token from the spare pile.`)})}
 function undo(){if(!state.history.length)return;const snap=state.history.pop(),hist=state.history;state={...initial(),...JSON.parse(snap),history:hist};store();render()}
 function reset(){if(!confirm('Start a new Husky Oddball: Reloaded match? This clears all scores and markers.'))return;state=initial();store();render()}
-const HUSKY_UNSC=new Set(['D2','E2','H3','H4','A5','A6','D7','E7']);
-const HUSKY_PADS=new Set([]);
-const HUSKY_TOWERS=new Set(['G1','B8']);
-const HUSKY_PLATFORMS=new Set([]);
 const HUSKY_WEAPONS=new Set(['D3','F3','F5','C6']);
 const HUSKY_CORNERS=new Set(['C6','F3']);
-const HUSKY_UNSC_LABELS=new Set(['D2','H3','A5','D7']);
 function buildMap(){
  const counts={};for(const item of state.items)counts[item]=(counts[item]||0)+1;
  let html='';
  for(let y=0;y<8;y++)for(let x=0;x<8;x++){
   const cell=label(x,y),has=cell===state.ball,n=counts[cell]||0;
   const red=RED_DEPLOY.has(cell),blue=BLUE_DEPLOY.has(cell);
-  const unsc=HUSKY_UNSC.has(cell),pad=HUSKY_PADS.has(cell),platform=HUSKY_PLATFORMS.has(cell),tower=HUSKY_TOWERS.has(cell),weapon=HUSKY_WEAPONS.has(cell);
-  const cls=['tile',red?'zone-red':'',blue?'zone-blue':'',unsc?'terrain-unsc hf-container-tile':'',pad?'terrain-pad':'',platform?'terrain-platform':'',tower?'terrain-tower':'',HUSKY_CORNERS.has(cell)?'has-corner':'',has?'has-ball':'',n?'has-item':''].filter(Boolean).join(' ');
-  const scenery=unsc&&HUSKY_UNSC_LABELS.has(cell)?'<span class="scenery-label">UNSC</span>':pad&&!weapon?'<span class="scenery-pad"></span>':platform?'<span class="scenery-panel"></span>':tower?'<span class="tower-surface" aria-hidden="true"></span><span class="elev-badge">+1</span>':'';
+  const weapon=HUSKY_WEAPONS.has(cell);
+  const cls=['tile',red?'zone-red':'',blue?'zone-blue':'',HUSKY_CORNERS.has(cell)?'has-corner':'',has?'has-ball':'',n?'has-item':''].filter(Boolean).join(' ');
   const wall=HUSKY_CORNERS.has(cell)?`<span class="tactical-wall ${cell==='F3'?'top-right':'bottom-left'}" aria-hidden="true"></span>`:'';
   const drop=weapon?'<span class="weapon-drop">W</span>':'';
   const oddball=has?`<span class="oddmark ${state.holder?'held':''}" aria-label="Oddball">☠</span>`:'';
   const item=n?`<span class="itemmark" aria-label="${n} item tokens">${n}</span>`:'';
-  const name=[cell,red?'Red deployment':'',blue?'Blue deployment':'',unsc?'UNSC structure':'',tower?'Raised tower':'',weapon?'Weapon Drop':'',has?'Oddball':'',n?`${n} Item Token(s)`:'' ].filter(Boolean).join(' · ');
-  html+=`<button type="button" class="${cls}" data-cell="${cell}" title="${name}" aria-label="${name}"><span class="coord">${cell}</span>${scenery}${wall}${drop}${oddball}${item}</button>`;
+  const name=[cell,red?'Red deployment':'',blue?'Blue deployment':'',weapon?'Weapon Drop':'',has?'Oddball':'',n?`${n} Item Token(s)`:'' ].filter(Boolean).join(' · ') + terrain.description(cell);
+  html+=`<button type="button" class="${cls}" data-cell="${cell}" title="${name}" aria-label="${name}"><span class="coord">${cell}</span>${terrain.artwork(cell)}${wall}${drop}${oddball}${item}</button>`;
  }
  $('map-cells').innerHTML=html;
 }
