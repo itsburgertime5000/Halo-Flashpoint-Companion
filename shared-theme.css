@@ -171,7 +171,6 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,
   border:1px solid #9fc2d9;background:#173244;color:#dff4ff;
   border-radius:999px;padding:1px 4px;font-size:8px;font-weight:900;line-height:1;
 }
-#raid-grid .tile.wall,
 .tactical-map-panel .tile.has-corner {
   background:#293c50;
 }
@@ -182,6 +181,8 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,
   background: url("assets/unsc-l-wall.png") center / contain no-repeat;
   pointer-events: none;
 }
+#raid-grid .tactical-wall,
+#hill-grid .tactical-wall { background-image: url("assets/unsc-l-wall-slim.png"); }
 .tile .tactical-wall.bottom-right { transform: rotate(-90deg); }
 .tile .tactical-wall.top-right { transform: rotate(180deg); }
 .tile .tactical-wall.top-left { transform: rotate(90deg); }

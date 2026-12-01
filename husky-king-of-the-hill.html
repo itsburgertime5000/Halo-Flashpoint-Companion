@@ -95,8 +95,8 @@ const STORAGE='halo_husky_koth_v1';
 const ORIGIN='A',MAX_ROUNDS=5,TARGET=30;
 const ZONES={A:['D4','E4','D5','E5'],B:['G1','H1','G2','H2'],C:['A1','B1','A2','B2'],D:['G7','H7','G8','H8'],E:['A7','B7','A8','B8']};
 const WEAPONS=new Set(['C3','F3','C6','F6']);
-const L_WALLS={B2:'bottom-right',G7:'top-left'};
-const ZONE_ANCHORS={A:'D4',B:'G1',C:'A1',D:'G7',E:'A7'};
+const L_WALLS={B2:'top-right',G7:'top-right'};
+const ZONE_ANCHORS={A:'D4',B:'G1',C:'A1',D:'H7',E:'A7'};
 const $=id=>document.getElementById(id);
 const fresh=()=>({round:1,red:0,blue:0,sequence:['A'],flag:null,history:[],completed:false,logs:[{round:1,text:'Match started. Hill A is active.'}],last:'—'});
 let state=fresh();try{const old=JSON.parse(localStorage.getItem(STORAGE)||'null');if(old&&Number.isInteger(old.round)&&old.round>=1&&old.round<=5&&Array.isArray(old.sequence)&&old.sequence[0]==='A'&&Array.isArray(old.history))state={...fresh(),...old}}catch{}
