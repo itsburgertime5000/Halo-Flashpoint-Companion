@@ -55,22 +55,14 @@ button{min-height:42px}
 .slideshow-visual::after{z-index:1;pointer-events:none}
 .slideshow-visual .tag{z-index:2}
 @media(prefers-reduced-motion:reduce){.slideshow-visual .slide-layer{transition:none}.mode-link{transition:none}}
+.scenario-group > h2{font-size:clamp(20px,3vw,28px);line-height:1.2;margin:0}
+.scenario-group + .scenario-group{margin-top:32px}
 </style>
 <link rel="stylesheet" href="shared-theme.css"></head><body><main class="shell"><nav class="site-nav" aria-label="Game modes"><a class="site-brand" href="index.html"><b>✦</b> HALO: FLASHPOINT · COMPANION</a><div class="site-links"><a href="index.html" aria-current="page">Home</a><a href="generator-raid.html">Generator Raid</a><a href="husky-oddball.html">Husky Oddball</a><a href="husky-king-of-the-hill.html">King of the Hill</a><a href="husky-strongholds.html">Strongholds</a><a href="husky-siege.html">Siege</a></div></nav>
-<section class="hero"><div class="eyebrow">HALO FLASHPOINT</div><h1>GAME <span>COMPANION</span></h1><div class="stats"><div class="stat">◈ 4 game modes</div><div class="stat">▦ Interactive battlefield maps</div><div class="stat">✓ Progress saved per mode</div></div></section><div class="eyebrow">SELECT OPERATION</div><section class="grid" aria-label="Available game modes">
-  <a class="mode mode-link" href="generator-raid.html" aria-label="Open Generator Raid game mode">
-    <div class="visual slideshow-visual generator-visual" data-slideshow="generator" aria-hidden="true">
-      <div class="slide-layer active" style="background-image:url('assets/halo-scene-1.webp')"></div>
-      <div class="slide-layer" style="background-image:url('assets/halo-scene-2.webp')"></div>
-      
-    </div>
-    <div class="mode-content">
-      <h2>Generator Raid</h2>
-      <p>Defend two UNSC generators against an advancing attack force. Track structural integrity, Energy Shields and Victory Points.</p>
-      <div class="features"><span>8 rounds</span><span>Generator HP + Shields</span><span>Item spawns</span></div>
-      <span class="launch">OPEN GENERATOR RAID <span aria-hidden="true">↗</span></span>
-    </div>
-  </a>
+<section class="hero"><div class="eyebrow">HALO FLASHPOINT</div><h1>GAME <span>COMPANION</span></h1><div class="stats"><div class="stat">◈ 5 game modes</div><div class="stat">▦ Interactive battlefield maps</div><div class="stat">✓ Progress saved per mode</div></div></section>
+<section class="scenario-group" aria-labelledby="meet-play">
+  <h2 id="meet-play">HammerHouse Halo Flashpoint Meet &amp; Play 2 scenarios</h2>
+  <div class="grid">
   <a class="mode mode-link" href="husky-oddball.html" aria-label="Open Husky Oddball Reloaded game mode">
     <div class="visual slideshow-visual oddball-visual" data-slideshow="oddball" aria-hidden="true">
       <div class="slide-layer active" style="background-image:url('assets/oddball-scene-1.webp')"></div>
@@ -99,7 +91,27 @@ button{min-height:42px}
     <div class="visual slideshow-visual siege-visual" data-slideshow="siege" aria-hidden="true"><div class="slide-layer active" style="background-image:url('assets/siege-scene-1.jpg?v=78582090')"></div><div class="slide-layer" style="background-image:url('assets/siege-scene-2.jpg?v=2b60b496')"></div></div>
     <div class="mode-content"><h2>Husky Siege</h2><p>Recover the flag and return it to your scoring zone before the enemy can steal it.</p><div class="features"><span>5 rounds</span><span>6 VP per deposit</span><span>D8 flag spawn</span><span class="event-tag" style="background:#922738!important;border-color:#f17b8c!important;color:#fff2f4!important;font-weight:950!important">M&amp;P2</span></div><span class="launch">OPEN SIEGE <span aria-hidden="true">↗</span></span></div>
   </a>
-</section></main><script>
+  </div>
+</section>
+<section class="scenario-group" aria-labelledby="war-games">
+  <h2 id="war-games">War Games Scenarios</h2>
+  <div class="grid">
+  <a class="mode mode-link" href="generator-raid.html" aria-label="Open Generator Raid game mode">
+    <div class="visual slideshow-visual generator-visual" data-slideshow="generator" aria-hidden="true">
+      <div class="slide-layer active" style="background-image:url('assets/halo-scene-1.webp')"></div>
+      <div class="slide-layer" style="background-image:url('assets/halo-scene-2.webp')"></div>
+
+    </div>
+    <div class="mode-content">
+      <h2>Generator Raid</h2>
+      <p>Defend two UNSC generators against an advancing attack force. Track structural integrity, Energy Shields and Victory Points.</p>
+      <div class="features"><span>8 rounds</span><span>Generator HP + Shields</span><span>Item spawns</span></div>
+      <span class="launch">OPEN GENERATOR RAID <span aria-hidden="true">↗</span></span>
+    </div>
+  </a>
+  </div>
+</section>
+</main><script>
 (()=>{'use strict';
  const playlists={
   generator:['assets/halo-scene-1.webp','assets/halo-scene-2.webp','assets/halo-scene-3.webp','assets/halo-scene-4.webp'],
