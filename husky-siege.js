@@ -55,13 +55,13 @@ function flagControls() {
   const {carrier, cell, pickupTeam} = game.flag;
   let status = 'Flag deposited. Match complete.';
   if (carrier) status = 'Carried by ' + carrier + ' fireteam.';
-  else if (pickupTeam) status = 'Flag dropped. ' + pickupTeam + ' fireteam can pick it up.';
+  else if (game.flag.dropped || pickupTeam) status = 'Flag dropped. Either team can pick it up.';
   else if (cell) status = 'Loose flag at ' + cell + '.';
   $('flag-status').textContent = status;
   $('flag-actions').replaceChildren();
   if (game.ended) return;
   if (!carrier) {
-    for (const team of pickupTeam ? [pickupTeam] : teams) {
+    for (const team of teams) {
       action('Pick up · ' + team, team, () => act(() => {
         game.log.unshift(team + ' picked up the flag.');
         game.flag = {carrier:team, cell:null};
@@ -69,8 +69,8 @@ function flagControls() {
     }
     return;
   }
-  action('Flag dropped', 'drop', () => act(() => {
-    game.flag = {carrier:null, cell:null, pickupTeam:carrier === 'red' ? 'blue' : 'red'};
+  action('Flag dropped', carrier, () => act(() => {
+    game.flag = {carrier:null, cell:null, dropped:true};
     game.log.unshift(carrier + ' dropped the flag.');
   }));
   action('Flag deposited', 'deposit', () => act(() => {
