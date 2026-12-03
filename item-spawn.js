@@ -1,5 +1,5 @@
 // Each mission supplies its deployment restrictions and its normal undo/save transaction.
-function createItemSpawner({current, change, log, forbidden, respawns, balancedEight}) {
+function createItemSpawner({current, change, log, forbidden, respawns, balancedEight, columns = 'ABCDEFGH'}) {
   const panel = document.querySelector('.item-spawner');
   panel.innerHTML = `
     <label for="spawn-mode">Item spawn mode</label>
@@ -15,7 +15,7 @@ function createItemSpawner({current, change, log, forbidden, respawns, balancedE
   const pick = pool => pool[Math.floor(Math.random() * pool.length)];
   const bands = [[], [], []];
   for (let row = 2; row <= 7; row++) {
-    for (const column of 'ABCDEFGH') {
+    for (const column of columns) {
       const cell = column + row;
       if (!forbidden(cell) && !respawns.has(cell)) bands[Math.floor((row - 2) / 2)].push(cell);
     }
@@ -23,7 +23,8 @@ function createItemSpawner({current, change, log, forbidden, respawns, balancedE
   function official() {
     let cell;
     do {
-      cell = pick('ABCDEFGH') + (1 + Math.floor(Math.random() * 8));
+      const boardColumns = columns.length === 16 ? pick([columns.slice(0, 8), columns.slice(8)]) : columns;
+      cell = pick(boardColumns) + (1 + Math.floor(Math.random() * 8));
     } while (forbidden(cell));
     return cell;
   }
@@ -66,7 +67,7 @@ function createItemSpawner({current, change, log, forbidden, respawns, balancedE
       select.disabled = Boolean(ended);
       panel.querySelector('.spawn-help').textContent = select.value === 'balanced'
         ? 'House rule. Place 3 distinct items in rows 2–3, 2 in rows 4–5 and 3 in rows 6–7. Skip deployment and respawn-entry cubes.'
-        : 'Roll a D8 for the column and a D8 for the row. Reroll excluded cubes. Multiple items can share a cube.';
+        : (columns.length === 16 ? 'Choose a random board half. ' : '') + 'Roll a D8 for the column and a D8 for the row. Reroll excluded cubes. Multiple items can share a cube.';
       for (const button of panel.querySelectorAll('button')) {
         button.disabled = Boolean(ended) || (button.dataset.spawn === 'clear' && !items.length);
       }

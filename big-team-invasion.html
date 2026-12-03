@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Big Team Invasion · Halo: Flashpoint</title>
+<link rel="stylesheet" href="shared-theme.css"><link rel="stylesheet" href="item-spawn.css">
+<style>
+*{box-sizing:border-box}body{margin:0}.invasion section{background:var(--hf-panel);border:1px solid var(--hf-border);border-radius:16px;padding:clamp(14px,3vw,26px);margin:16px 0}
+h2{margin:0 0 12px}.actions,.zones{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.zones label{padding:8px;background:#253548;border-radius:8px}.zones input{width:18px;height:18px;vertical-align:middle}
+.invasion button{cursor:pointer}.invasion button:disabled{opacity:.5;cursor:default}.status{font-weight:800;color:var(--hf-mint)}.scroll-map{overflow-x:auto}
+#board{display:grid;grid-template-columns:repeat(16,1fr);min-width:600px;border:1px solid #677687}.tile{position:relative;aspect-ratio:1;border:1px solid #566273;background:#30383c;display:grid;place-items:center;font-size:clamp(12px,2vw,18px);font-weight:850}
+.tile small{position:absolute;top:1px;left:2px;font:9px system-ui;color:#cfdfe5}.tile.blue{background:#214b70}.tile.red{background:#672e36}.tile.zone{background:#756546}.rules{max-width:76ch;line-height:1.55}.legend{color:var(--hf-muted);line-height:1.6}
+</style></head><body><main class="shell invasion">
+<nav class="site-nav" aria-label="Game modes"><a class="site-brand" href="index.html"><b>✦</b> HALO: FLASHPOINT · COMPANION</a><div class="site-links"><a href="index.html">Home</a><a href="generator-raid.html">Generator Raid</a><a href="big-team-invasion.html" aria-current="page">Big Team Invasion</a><a href="husky-oddball.html">Husky Oddball</a><a href="husky-king-of-the-hill.html">King of the Hill</a><a href="husky-strongholds.html">Strongholds</a><a href="husky-siege.html">Siege</a></div></nav><header class="top"><p class="eyebrow">War Games · Elimination</p><h1>Big Team Invasion</h1><p class="subtitle">Blue Team must secure two Power Seeds and return them to its deployment area before Red Team eliminates the invasion force.</p></header>
+<section><h2 id="round"></h2><p class="status" id="status" aria-live="polite"></p>
+<p>Mark each zone where Blue outnumbers Red at the end of this round.</p>
+<div class="zones"><label><input id="north" type="checkbox"> North zone</label><label><input id="south" type="checkbox"> South zone</label></div>
+<p id="seeds"></p><div class="actions">
+<button class="smallbtn" id="deposit">Return one Power Seed</button><button class="smallbtn" id="end">End round</button>
+<button class="smallbtn" id="eliminate">Blue Team eliminated</button><button class="smallbtn" id="undo">Undo</button><button class="smallbtn" id="reset">New game</button></div></section>
+<section><h2>Scenario map</h2><div class="scroll-map" tabindex="0" aria-label="Scenario map, columns A through P"><div id="board"></div></div>
+<p class="legend">Blue and red mark deployment areas. X marks the two 2×2 zones. PS marks Power Seed return cubes. W marks weapon spawns.</p>
+<div class="item-spawner"></div></section>
+<section class="rules"><h2>Scenario rules</h2>
+<p>Each 2×2 zone extends through the full height of any stack. Blue secures a zone by having more models there than Red. At the end of each round, place one Power Seed token in each zone Blue secures.</p>
+<p>Carry the seeds back to either cube marked PS. A carrier cannot Sprint or Shoot. If a model picks up a seed during a Sprint, its movement ends immediately.</p>
+<p>As an Auxiliary action, a carrier can throw a seed up to Range 2. Make a 3 Dice Ranged test (2) with no modifiers or rerolls. On success, the seed lands in the target cube. On failure, it scatters from that cube.</p>
+<p>During its activation a carrier can place its seed in its cube as a free action. A killed carrier drops the seed in its cube. If killed in an Assault, the enemy model involved takes the seed if it is not already carrying one.</p>
+<h2>Victory conditions</h2><p>Blue wins at the end of a round if it has returned two seeds, either to the same PS cube or one to each. Red wins immediately if it eliminates all of Blue Team. The game lasts up to eight rounds.</p></section>
+</main><script src="item-spawn.js"></script><script src="big-team-invasion.js"></script></body></html>
