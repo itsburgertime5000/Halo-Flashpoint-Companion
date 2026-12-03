@@ -8,7 +8,6 @@ const walls = {B7:'bottom-left', G7:'bottom-right'};
 const goals = {blue:'C8', red:'F8'};
 const teams = ['red', 'blue'];
 const cells = Array.from({length:64}, (_, i) => 'ABCDEFGH'[i % 8] + (1 + Math.floor(i / 8)));
-let placement = null;
 let history = [];
 
 function spawn(game) {
@@ -42,71 +41,45 @@ function act(change) {
   change();
   game.ended ||= teams.some(t => game[t] >= 30);
   game.log.length = Math.min(50, game.log.length);
-  placement = null;
   save();
   render();
 }
-function action(label, handler) {
+function action(label, color, handler) {
   const button = document.createElement('button');
-  button.className = 'smallbtn';
+  button.className = 'smallbtn flag-' + color;
   button.textContent = label;
   button.onclick = handler;
   $('flag-actions').append(button);
 }
-function beginPlacement(kind) {
-  placement = kind;
-  $('landing-label').textContent = kind === 'Ranged kill'
-    ? 'Resolve scatter on the board, then choose the landing cube.'
-    : 'Choose the cube where the carrier dropped the flag.';
-  $('landing-cell').value = '';
-  render();
-  $('landing-cell').focus();
-}
 function flagControls() {
-  const carrier = game.flag.carrier;
-  $('flag-status').textContent = carrier ? 'Carried by ' + carrier + ' fireteam.' : 'Loose flag at ' + game.flag.cell + '.';
+  const {carrier, cell, pickupTeam} = game.flag;
+  let status = 'Flag deposited. Match complete.';
+  if (carrier) status = 'Carried by ' + carrier + ' fireteam.';
+  else if (pickupTeam) status = 'Flag dropped. ' + pickupTeam + ' fireteam can pick it up.';
+  else if (cell) status = 'Loose flag at ' + cell + '.';
+  $('flag-status').textContent = status;
   $('flag-actions').replaceChildren();
-  $('landing').hidden = !placement;
-  if (game.ended || placement) return;
+  if (game.ended) return;
   if (!carrier) {
-    for (const team of teams) action('Pick up · ' + team, () => act(() => {
-      game.log.unshift(team + ' picked up the flag at ' + game.flag.cell + '.');
-      game.flag = {carrier:team, cell:null};
-    }));
+    for (const team of pickupTeam ? [pickupTeam] : teams) {
+      action('Pick up · ' + team, team, () => act(() => {
+        game.log.unshift(team + ' picked up the flag.');
+        game.flag = {carrier:team, cell:null};
+      }));
+    }
     return;
   }
-  const enemy = carrier === 'red' ? 'blue' : 'red';
-  action('Deposit at ' + goals[carrier] + ' · +6 VP', () => act(() => {
+  action('Flag dropped', 'drop', () => act(() => {
+    game.flag = {carrier:null, cell:null, pickupTeam:carrier === 'red' ? 'blue' : 'red'};
+    game.log.unshift(carrier + ' dropped the flag.');
+  }));
+  action('Flag deposited', 'deposit', () => act(() => {
     game[carrier] += 6;
-    game.log.unshift(carrier + ' deposited the flag at ' + goals[carrier] + ' for 6 VP.');
+    game.log.unshift(carrier + ' deposited the flag for 6 VP.');
     game.flag = {carrier:null, cell:null};
     if (game[carrier] < 30) spawn(game);
   }));
-  action('Assault kill · steal flag', () => act(() => {
-    game[enemy]++;
-    game.flag.carrier = enemy;
-    game.log.unshift(enemy + ' earned 1 VP for an Assault kill and stole the flag.');
-  }));
-  action('Assault kill · leave flag', () => beginPlacement('Assault kill'));
-  action('Ranged kill · scatter', () => beginPlacement('Ranged kill'));
-  action('Drop at activation end', () => beginPlacement('Voluntary drop'));
 }
-$('landing-cell').innerHTML = '<option value="">Choose cube</option>' +
-  cells.map(c => '<option>' + c + '</option>').join('');
-$('place').onclick = () => {
-  const cell = $('landing-cell').value;
-  if (!cells.includes(cell) || !placement) return;
-  act(() => {
-    if (placement !== 'Voluntary drop') {
-      const enemy = game.flag.carrier === 'red' ? 'blue' : 'red';
-      game[enemy]++;
-      game.log.unshift(enemy + ' earned 1 VP for the carrier kill.');
-    }
-    game.log.unshift(placement + ' · Flag placed at ' + cell + '.');
-    game.flag = {carrier:null, cell};
-  });
-};
-$('cancel').onclick = () => { placement = null; render(); };
 
 const blue = new Set(['A6','A7','A8','B8']);
 const red = new Set(['H6','H7','G8','H8']);
@@ -148,7 +121,6 @@ function render() {
     b.disabled = game.ended || (b.dataset.delta === '-1' && !game[b.dataset.team]);
   }
   flagControls();
-  if (!game.flag.cell && !game.flag.carrier) $('flag-status').textContent = 'Flag deposited. Match complete.';
   $('log').replaceChildren(...game.log.map(text => {
     const li = document.createElement('li');
     li.textContent = text;
@@ -168,14 +140,12 @@ $('end-round').onclick = () => act(() => {
 $('undo').onclick = () => {
   if (!history.length) return;
   game = JSON.parse(history.pop());
-  placement = null;
   save();
   render();
 };
 $('reset').onclick = () => {
   if (!confirm('Start a new Husky Siege match?')) return;
   history = [];
-  placement = null;
   game = fresh();
   save();
   render();

@@ -37,6 +37,12 @@
 <link rel="stylesheet" href="shared-theme.css?v=511ed961">
 <style>
 .flag-actions {display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#flag-actions .flag-red {--fill:#982f40}
+#flag-actions .flag-blue {--fill:#225b9c}
+#flag-actions .flag-drop {--fill:#81520e}
+#flag-actions .flag-deposit {--fill:#196344}
+#flag-actions button {background:var(--fill)!important;color:white!important;border-color:currentColor!important}
+#flag-actions button:hover {filter:brightness(1.15)}
 #siege-grid .tile {cursor:default}
 .tile.spawn {background:#e4bb31;color:#182231}
 .tile.spawn .coord {color:#182231}
@@ -59,15 +65,13 @@
 <section class="hill-layout">
 <article class="panel"><h2>Artifact / Flag</h2><p id="flag-status" role="status"></p>
 <div class="flag-actions" id="flag-actions"></div>
-<div id="landing" hidden><label id="landing-label" for="landing-cell">Destination cube</label> <select id="landing-cell"></select>
-<button class="smallbtn" id="place">Place flag</button> <button class="smallbtn" id="cancel">Cancel</button></div>
 </article>
 <article class="panel rules"><h2>Scenario rules</h2>
 <p>Roll a D8 at the start and after each scoring deposit. On 1–4 place the flag at D2, on 5–8 at E2. Only one flag is in play.</p>
 <p>A carrier may Advance or Sprint normally and cannot use a Ranged Weapon. At the end of its activation it may drop the flag. If Pinned or subject to Forced Movement, it keeps the flag.</p>
 <p>After killing the carrier in Assault, the attacker may steal the flag as a Pick-Up Weapon. After a ranged kill, scatter the flag from the carrier’s cube.</p>
 <p><strong>Flag weapon</strong> · Range CC · AP – · Smash (1)</p>
-<p>Deposit in your own scoring zone for 6 VP. Each enemy model killed earns 1 VP. Add achievement VP using the team score buttons. The match ends at 30 VP or after round five.</p></article></section>
+<p>Deposit in your own scoring zone for 6 VP. Each enemy model killed earns 1 VP. Add kill and achievement VP using the team score buttons. The match ends at 30 VP or after round five.</p></article></section>
 <div class="sectionhead"><span>MATCH LOG</span><i class="line"></i></div>
 <article class="panel"><ol id="log" class="log" aria-label="Match log"></ol></article></main>
 <div class="backdrop" id="map-backdrop" hidden></div>
@@ -84,4 +88,4 @@
 <span class="rpoint blue bottom spawn-slot" style="grid-area:8 / 7 / span 1 / span 1"><img class="spawn-icon bottom" src="assets/spawn-blue.png" alt="Blue respawn"></span>
 </div></div><div class="mapnotes"><span class="legend-spawns"><img class="spawn-icon" src="assets/spawn-red.png" alt="Red"><img class="spawn-icon" src="assets/spawn-blue.png" alt="Blue"></span> Respawn &nbsp; W · Weapon drop &nbsp; <img class="goal" src="assets/siege-flag-blue.svg" alt="Blue"> <img class="goal" src="assets/siege-flag-red.svg" alt="Red"> · Scoring zones &nbsp; ◆ · Loose flag</div></div></div></aside>
 <script src="item-spawn.js"></script>
-<script src="terrain.js"></script><script src="husky-siege.js?v=item-spawns"></script></body></html>
+<script src="terrain.js"></script><script src="husky-siege.js?v=flag-actions"></script></body></html>
