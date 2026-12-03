@@ -121,8 +121,9 @@ button{min-height:42px}
     </div>
   </a>
   <a class="mode mode-link" href="big-team-invasion.html">
-    <div class="visual slideshow-visual" aria-hidden="true">
-      <div class="slide-layer active" style="background-image:url('assets/zeta-halo.png');background-position:center 52%"></div>
+    <div class="visual slideshow-visual" data-slideshow="invasion" aria-hidden="true">
+      <div class="slide-layer active" style="background-image:url('assets/invasion-scene-1.jpg')"></div>
+      <div class="slide-layer" style="background-image:url('assets/invasion-scene-2.jpg')"></div>
     </div>
     <div class="mode-content"><h2>Big Team Invasion</h2>
       <p>Lead Blue Team into enemy territory to recover two Power Seeds, or defend the base as Red Team.</p>
@@ -131,7 +132,10 @@ button{min-height:42px}
     </div>
   </a>
   <a class="mode mode-link" href="dominion.html">
-    <div class="visual slideshow-visual" aria-hidden="true"><div class="slide-layer active" style="background-image:url('assets/halo-scene-3.webp')"></div></div>
+    <div class="visual slideshow-visual" data-slideshow="dominion" aria-hidden="true">
+      <div class="slide-layer active" style="background-image:url('assets/dominion-scene-1.jpg')"></div>
+      <div class="slide-layer" style="background-image:url('assets/dominion-scene-2.jpg')"></div>
+    </div>
     <div class="mode-content"><h2>Dominion</h2><p>Secure zones, fortify your base and hold it against the enemy.</p>
       <div class="features"><span>8 rounds</span><span>20 VP</span><span>Zone control</span></div>
       <span class="launch">OPEN DOMINION <span aria-hidden="true">↗</span></span></div>
@@ -141,6 +145,8 @@ button{min-height:42px}
 </main><script>
 (()=>{'use strict';
  const playlists={
+  dominion:['assets/dominion-scene-1.jpg','assets/dominion-scene-2.jpg','assets/dominion-scene-3.jpg','assets/dominion-scene-4.jpg'],
+  invasion:['assets/invasion-scene-1.jpg','assets/invasion-scene-2.jpg','assets/invasion-scene-3.jpg','assets/invasion-scene-4.jpg'],
   generator:['assets/halo-scene-1.webp','assets/halo-scene-2.webp','assets/halo-scene-3.webp','assets/halo-scene-4.webp'],
   oddball:['assets/oddball-scene-1.webp','assets/oddball-scene-2.webp','assets/oddball-scene-3.webp','assets/oddball-scene-4.webp'],
   koth:['assets/koth-scene-1.webp','assets/koth-scene-2.webp','assets/koth-scene-3.webp','assets/koth-scene-4.webp'],
