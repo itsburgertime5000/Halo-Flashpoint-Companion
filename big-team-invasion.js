@@ -32,7 +32,7 @@
     for (let row = 1; row <= 8; row++) {
       for (const col of columns) {
         const cell = col + row;
-        const marker = zones.has(cell) ? 'X' : weapons.has(cell) ? 'W' : ['A3','A6'].includes(cell) ? 'PS' : '';
+        const marker = zones.has(cell) ? 'X' : weapons.has(cell) ? 'W' : ['A3','A6'].includes(cell) ? '<img class="seed-icon" src="assets/power-seed.png" alt="Power Seed return cube">' : '';
         const count = state.items.filter(item => item === cell).length;
         tiles.push('<div class="tile ' + (zones.has(cell) ? 'zone' : deployment(cell)) + '"><small>' + cell + '</small>' + marker + itemTokenMarker(count) + '</div>');
       }
