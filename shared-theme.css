@@ -283,3 +283,12 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,
 
 .subtitle:has(.page-tag) { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .page-tag{display:inline-flex;align-items:center;justify-content:center;padding:5px 9px;border-radius:999px;background:#922738;color:#fff2f4;border:1px solid #f17b8c;font-size:11px;font-weight:950;letter-spacing:.08em}
+
+/* Respawn markers point from the board edge into their entry cube. */
+.spawn-icon {margin:0;width:22px;height:22px;object-fit:contain;vertical-align:middle}
+.spawn-icon.top {rotate:180deg}
+.spawn-icon.left {rotate:90deg}
+.spawn-icon.right {rotate:-90deg}
+.legend-spawns .spawn-icon {width:16px;height:16px}
+.spawn-slot.spawn-slot {background:transparent;border:0;box-shadow:none}
+.spawn-slot > .spawn-icon,.edge-marker > .spawn-icon {width:100%;height:100%}
