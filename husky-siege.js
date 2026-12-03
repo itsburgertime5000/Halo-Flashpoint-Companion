@@ -110,7 +110,7 @@ $('cancel').onclick = () => { placement = null; render(); };
 
 const blue = new Set(['A6','A7','A8','B8']);
 const red = new Set(['H6','H7','G8','H8']);
-const itemSpawner = createItemSpawner({
+const itemSpawner = createItemSpawner({grid: document.getElementById("siege-grid"),
   current: () => game, change: act, log: text => game.log.unshift(text),
   forbidden: cell => blue.has(cell) || red.has(cell),
   respawns: new Set(['A3', 'H3', 'A4', 'H4', 'B8', 'G8'])
@@ -123,13 +123,14 @@ function renderMap() {
     if (blue.has(cell)) classes.push('blue-deploy');
     if (red.has(cell)) classes.push('red-deploy');
     if (range) classes.push('spawn');
-    let art = terrain.artwork(cell) + itemTokenMarker((game.items || []).filter(item => item === cell).length);
+    const count = (game.items || []).filter(item => item === cell).length;
+    let art = terrain.artwork(cell) + itemTokenMarker(count);
     if (walls[cell]) art += '<img class="tactical-wall ' + walls[cell] + '" src="assets/unsc-l-wall.png" alt="L-wall">';
     if (range) art += '<span class="spawn-range">' + range + '</span>';
     if (weapons.has(cell)) art += '<span class="weapon">W</span>';
     if (zone) art += `<img class="goal" src="assets/siege-flag-${zone}.svg" alt="${zone} scoring zone">`;
     if (game.flag.cell === cell) art += '<span class="flag-marker" title="Loose flag">◆</span>';
-    return '<div class="' + classes.join(' ') + '" data-cell="' + cell + '"><span class="coord">' + cell + '</span>' + art + '</div>';
+    return '<div class="' + classes.join(' ') + '" ' + (count ? 'role="button" tabindex="0"' : '') + ' data-cell="' + cell + '"><span class="coord">' + cell + '</span>' + art + '</div>';
   }).join('');
 }
 function render() {

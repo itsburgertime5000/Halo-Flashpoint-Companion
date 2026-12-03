@@ -18,7 +18,7 @@
     action();
     save();
   }
-  const spawner = createItemSpawner({current:() => state, change, log:() => {},
+  const spawner = createItemSpawner({grid: document.getElementById("board"), current:() => state, change, log:() => {},
     forbidden:cell => Boolean(deployment(cell)), respawns:new Set(), columns});
   function render() {
     get('round').textContent = 'Round ' + state.round + ' of 8';
@@ -34,7 +34,7 @@
         const cell = col + row;
         const marker = zones.has(cell) ? 'X' : weapons.has(cell) ? 'W' : ['A3','A6'].includes(cell) ? '<img class="seed-icon" src="assets/power-seed.png" alt="Power Seed return cube">' : '';
         const count = state.items.filter(item => item === cell).length;
-        tiles.push('<div class="tile ' + (zones.has(cell) ? 'zone' : deployment(cell)) + '"><small>' + cell + '</small>' + marker + itemTokenMarker(count) + '</div>');
+        tiles.push('<div data-cell="' + cell + '" ' + (count ? 'role="button" tabindex="0"' : '') + ' class="tile ' + (zones.has(cell) ? 'zone' : deployment(cell)) + '"><small>' + cell + '</small>' + marker + itemTokenMarker(count) + '</div>');
       }
     }
     get('board').innerHTML = tiles.join('');

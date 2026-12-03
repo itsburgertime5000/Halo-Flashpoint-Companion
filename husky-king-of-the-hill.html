@@ -138,7 +138,7 @@ function positionGridOverlay(overlayId,cells){
 function updateMapOverlays(){
  positionGridOverlay('active-zone-overlay',ZONES[active()]||[]);
 }
-const itemSpawner = createItemSpawner({
+const itemSpawner = createItemSpawner({grid: document.getElementById("hill-grid"),
   current: () => state, change: act, log: message,
   forbidden: cell => /^[C-F][18]$/.test(cell),
   respawns: new Set(['C1', 'F1', 'A3', 'A6', 'H3', 'H6', 'C8', 'F8'])

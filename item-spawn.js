@@ -1,5 +1,5 @@
 // Each mission supplies its deployment restrictions and its normal undo/save transaction.
-function createItemSpawner({current, change, log, forbidden, respawns, balancedEight, columns = 'ABCDEFGH'}) {
+function createItemSpawner({grid, allowPickup = () => true, current, change, log, forbidden, respawns, balancedEight, columns = 'ABCDEFGH'}) {
   const panel = document.querySelector('.item-spawner');
   panel.innerHTML = `
     <label for="spawn-mode">Item spawn mode</label>
@@ -10,6 +10,7 @@ function createItemSpawner({current, change, log, forbidden, respawns, balancedE
       <button type="button" data-spawn="one">Add 1 item</button>
       <button type="button" data-spawn="clear">Clear items</button>
     </div>
+    <p>Tap a cube with an item to pick up one token. Use Add 1 item to replenish it.</p>
     <p class="spawn-report" aria-live="polite"></p>`;
   const select = panel.querySelector('select');
   const pick = pool => pool[Math.floor(Math.random() * pool.length)];
@@ -55,12 +56,30 @@ function createItemSpawner({current, change, log, forbidden, respawns, balancedE
       if (action === 'eight') game.items = eight();
       if (action === 'one') game.items = [...(game.items || []), extra()];
       if (action === 'clear') game.items = [];
-      if ('itemSetup' in game) game.itemSetup = game.items.length > 0;
       log(action === 'clear' ? 'Item markers cleared.' : 'Item locations: ' + game.items.join(', ') + '.');
     });
   };
+  function pickUp(event) {
+    const tile = event.target.closest('[data-cell]');
+    if (!tile || select.disabled || !allowPickup()) return;
+    const cell = tile.dataset.cell;
+    const index = current().items?.indexOf(cell) ?? -1;
+    if (index < 0) return;
+    // A pickup takes precedence over this cube's mission-specific click action.
+    event.stopImmediatePropagation();
+    change(() => {
+      current().items.splice(index, 1);
+      log('Picked up one item at ' + cell + '.');
+    });
+  }
+  grid.addEventListener('click', pickUp, true);
+  grid.addEventListener('keydown', event => {
+    if (event.target.matches('[role="button"][data-cell]') && ['Enter', ' '].includes(event.key)) {
+      event.preventDefault();
+      event.target.click();
+    }
+  });
   return {
-    extra,
     render(ended) {
       const {spawnMode, items = []} = current();
       select.value = spawnMode === 'balanced' ? 'balanced' : 'official';

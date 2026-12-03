@@ -98,7 +98,7 @@ function endRound(){if(hasWinner())return;act(()=>{let redGain=0,blueGain=0;OBJE
 function undo(){if(!state.history.length)return;const saved=state.history.pop(),history=state.history;state={...fresh(),...JSON.parse(saved),history};save();render()}
 function reset(){if(!confirm('Start a new Husky Strongholds match? This clears the scores, stronghold control and history.'))return;state=fresh();save();render()}
 function renderObjectives(){const html=OBJECTIVE_ORDER.map(id=>{const obj=OBJECTIVES[id],owner=state.control[id];return `<div class="objective-card"><div class="objective-meta"><span>${obj.cell}</span><span class="objective-chip">${obj.vp} VP</span></div><h3>${obj.label}</h3><div class="owner-state">CONTROL · <span class="owner-pill ${owner}">${name(owner)}</span></div><div class="control-row"><button type="button" data-objective="${id}" data-owner="neutral" class="${owner==='neutral'?'active neutral':''}">Neutral</button><button type="button" data-objective="${id}" data-owner="red" class="${owner==='red'?'active red':''}">Red</button><button type="button" data-objective="${id}" data-owner="blue" class="${owner==='blue'?'active blue':''}">Blue</button></div></div>`}).join('');$('objective-grid').innerHTML=html}
-const itemSpawner = createItemSpawner({
+const itemSpawner = createItemSpawner({grid: document.getElementById("stronghold-grid"),
   current: () => state, change: act, log: message,
   forbidden: cell => RED_DEPLOY.has(cell) || BLUE_DEPLOY.has(cell),
   respawns: new Set(['F1', 'H1', 'H3', 'A6', 'A8', 'C8'])
