@@ -292,3 +292,19 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,
 .legend-spawns .spawn-icon {width:16px;height:16px}
 .spawn-slot.spawn-slot {background:transparent;border:0;box-shadow:none}
 .spawn-slot > .spawn-icon,.edge-marker > .spawn-icon {width:100%;height:100%}
+
+.smallbtn.map-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px !important;
+  padding: 10px 18px !important;
+  font-size: 15px !important;
+  background: #80e1d6 !important;
+  border-color: #80e1d6 !important;
+  color: #102638 !important;
+  text-decoration: none;
+}
+.smallbtn.map-open:hover:not(:disabled) {
+  background: #9aeae1 !important;
+}
