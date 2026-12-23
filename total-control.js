@@ -40,8 +40,11 @@
     });
   }
   function render() {
-    get('round').textContent = 'Round ' + state.round;
-    for (const team of ['Red','Blue']) get(team).textContent = state[team] + ' VP';
+    get('round').textContent = 'ROUND ' + String(state.round).padStart(2, '0') + (state.overtime ? ' · OVERTIME' : ' / 08');
+    for (const team of ['Red','Blue']) {
+      get(team).textContent = state[team];
+      get(team + '-meter').style.width = (100 * state[team] / 3) + '%';
+    }
     for (const button of document.querySelectorAll('[data-team]')) {
       button.disabled = state.ended || (button.dataset.delta === '-1' && !state[button.dataset.team]);
     }
@@ -69,7 +72,8 @@
     spawner.render(state.ended);
     let status = state.overtime ? 'Playing to 3 points' : 'In progress';
     if (state.ended) status = state.Red === state.Blue ? 'Draw' : (state.Red > state.Blue ? 'Red' : 'Blue') + ' wins';
-    get('status').textContent = status;
+    get('status').textContent = (state.ended ? '' : '● ') + status.toUpperCase();
+    get('status').classList.toggle('over', state.ended);
     get('end').disabled = state.ended;
     get('extend').hidden = !(state.ended && state.round === 8 && Math.max(state.Red,state.Blue) < 3);
     get('undo').disabled = !history.length;
