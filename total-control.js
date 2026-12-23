@@ -1,6 +1,5 @@
 (() => {
   const key = 'halo-total-control-v1';
-  const teams = ['Red', 'Blue'];
   const names = ['A', 'B', 'C'];
   const positions = [['A2','E4','F7'], ['C2','D5','H7'], ['F2','F5','A7'], ['H2','C4','C7']];
   const get = id => document.getElementById(id);
@@ -9,7 +8,7 @@
     const choices = [1,2,3,4,5,6,7,8].filter(n => group(n) !== group(previous));
     return choices[Math.floor(Math.random() * choices.length)];
   }
-  const fresh = () => ({round:1, roll:rollLayout(0), owners:['Neutral','Neutral','Neutral'], Red:0, Blue:0, ended:false, overtime:false});
+  const fresh = () => ({round:1, roll:rollLayout(0), items:[], spawnMode:'official', Red:0, Blue:0, ended:false, overtime:false});
   let state = fresh();
   let history = [];
   try {
@@ -25,39 +24,49 @@
     fn();
     save();
   }
-  function takeZone(index, team) {
-    change(() => {
-      state.owners[index] = state.owners[index] === 'Neutral' ? team : 'Neutral';
-      if (state.owners.every(owner => owner === team)) {
-        state[team]++;
-        if (state[team] === 3) state.ended = true;
-        else {
-          state.roll = rollLayout(state.roll);
-          state.owners.fill('Neutral');
-        }
-      }
+  const deployment = new Set(['A1','B1','G1','H1','A8','B8','G8','H8']);
+  const spawner = createItemSpawner({
+    grid:get('board'), current:() => state, change, log:() => {},
+    forbidden:cell => deployment.has(cell),
+    respawns:new Set(['D1','A4','H4','A5','H5','E8'])
+  });
+  for (const button of document.querySelectorAll('[data-team]')) {
+    button.onclick = () => change(() => {
+      const team = button.dataset.team;
+      const delta = Number(button.dataset.delta);
+      state[team] += delta;
+      if (state[team] === 3) state.ended = true;
+      else if (delta > 0) state.roll = rollLayout(state.roll);
     });
   }
   function render() {
     get('round').textContent = 'Round ' + state.round;
-    get('score').textContent = 'Red ' + state.Red + ' · Blue ' + state.Blue;
-    get('layout').textContent = 'Zone layout · d8 roll ' + state.roll;
-    get('zones').replaceChildren(...names.map((name,index) => {
-      const owner = state.owners[index];
-      const field = document.createElement('fieldset');
-      const label = document.createElement('legend');
-      label.textContent = 'Zone ' + name + ' · ' + positions[group(state.roll)][index] + ' · ' + owner;
-      field.append(label);
-      for (const team of teams) {
-        const button = document.createElement('button');
-        button.className = team.toLowerCase();
-        button.textContent = team + (owner === 'Neutral' ? ' captures' : ' neutralises');
-        button.disabled = state.ended || owner === team;
-        button.onclick = () => takeZone(index,team);
-        field.append(button);
+    for (const team of ['Red','Blue']) get(team).textContent = state[team] + ' VP';
+    for (const button of document.querySelectorAll('[data-team]')) {
+      button.disabled = state.ended || (button.dataset.delta === '-1' && !state[button.dataset.team]);
+    }
+    get('layout').textContent = 'Active zones · d8 roll ' + state.roll;
+    const zones = positions[group(state.roll)];
+    const tiles = [];
+    for (let row = 1; row <= 8; row++) {
+      for (const column of 'ABCDEFGH') {
+        const cell = column + row;
+        const zone = zones.indexOf(cell);
+        const count = (state.items || []).filter(item => item === cell).length;
+        const tile = document.createElement('div');
+        tile.className = zone >= 0 ? 'tile zone' : 'tile';
+        tile.dataset.cell = cell;
+        if (count && !state.ended) {
+          tile.setAttribute('role','button');
+          tile.tabIndex = 0;
+          tile.setAttribute('aria-label','Pick up one item at ' + cell);
+        }
+        tile.innerHTML = '<small>' + cell + '</small>' + (names[zone] || '') + itemTokenMarker(count);
+        tiles.push(tile);
       }
-      return field;
-    }));
+    }
+    get('board').replaceChildren(...tiles);
+    spawner.render(state.ended);
     let status = state.overtime ? 'Playing to 3 points' : 'In progress';
     if (state.ended) status = state.Red === state.Blue ? 'Draw' : (state.Red > state.Blue ? 'Red' : 'Blue') + ' wins';
     get('status').textContent = status;
