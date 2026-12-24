@@ -3,7 +3,11 @@
 <title>Total Control · Halo: Flashpoint</title><link rel="stylesheet" href="husky-mission.css"><link rel="stylesheet" href="shared-theme.css">
 <link rel="stylesheet" href="item-spawn.css"><style>
 .panel {margin-bottom:16px}
-#board{display:grid;grid-template-columns:repeat(8,1fr);max-width:600px}.tile{position:relative;aspect-ratio:1;border:1px solid #536979;background:#1b3042;display:grid;place-items:center;font-weight:bold}.tile small{position:absolute;top:2px;left:2px;font-size:9px}.tile.zone{background:#536451}.tile[role=button]{cursor:pointer}
+#board .tile {cursor:default}
+#board .tile[role="button"] {cursor:pointer}
+#board .tile.active {background:#1d5354}
+.zone-letter {position:relative;z-index:7;font-size:clamp(14px,3vw,24px);font-weight:950;color:#b4ffe4;text-shadow:0 2px 5px #07101b,0 0 8px #06101b}
+.zone-overlay {position:absolute;inset:0;z-index:12;border:3px solid #78eadb;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(9,21,32,.65),0 0 18px rgba(120,234,219,.18);pointer-events:none}
 </style></head><body><main class="shell"><nav class="site-nav" aria-label="Game modes"><a class="site-brand" href="index.html"><b>✦</b> HALO: FLASHPOINT · COMPANION</a><div class="site-links"><a href="index.html">Home</a><a href="generator-raid.html">Generator Raid</a><a href="big-team-invasion.html">Big Team Invasion</a><a href="big-team-strongholds.html">Big Team Strongholds</a><a href="dominion.html">Dominion</a><a href="husky-oddball.html">Husky Oddball</a><a href="husky-king-of-the-hill.html">King of the Hill</a><a href="husky-strongholds.html">Strongholds</a><a href="husky-siege.html">Siege</a><a href="total-control.html" aria-current="page">Total Control</a></div></nav>
 <header class="top">
   <div><h1>TOTAL <span>CONTROL</span></h1><div class="subtitle">War Games · 8 rounds · First to 3 Victory Points</div></div>
@@ -39,8 +43,20 @@
   <div class="sidebar-scroll">
     <section class="item-spawner" aria-label="Item spawns"></section>
     <p id="layout"></p>
-    <div id="board"></div>
+    <div class="map-boardbox">
+      <div class="map-boardframe">
+        <div id="board" class="map-grid"></div>
+        <div class="respawn" aria-label="Scenario respawn markers">
+          <span class="rpoint red top spawn-slot" style="left:43.75%"><img class="spawn-icon top" src="assets/spawn-red.png" alt="Red respawn at D1"></span>
+          <span class="rpoint blue bottom spawn-slot" style="left:56.25%"><img class="spawn-icon bottom" src="assets/spawn-blue.png" alt="Blue respawn at E8"></span>
+          <span class="rpoint blue left spawn-slot" style="top:43.75%"><img class="spawn-icon left" src="assets/spawn-blue.png" alt="Blue respawn at A4"></span>
+          <span class="rpoint blue right spawn-slot" style="top:43.75%"><img class="spawn-icon right" src="assets/spawn-blue.png" alt="Blue respawn at H4"></span>
+          <span class="rpoint red left spawn-slot" style="top:56.25%"><img class="spawn-icon left" src="assets/spawn-red.png" alt="Red respawn at A5"></span>
+          <span class="rpoint red right spawn-slot" style="top:56.25%"><img class="spawn-icon right" src="assets/spawn-red.png" alt="Red respawn at H5"></span>
+        </div>
+      </div>
+    </div>
     <a href="https://haloflashpoint.com/uploads/rules/scenarios/total-control.png" target="_blank" rel="noopener">View scenario setup diagram</a>
   </div>
 </aside>
-<script src="item-spawn.js"></script><script src="total-control.js?v=map-drawer"></script></body></html>
+<script src="item-spawn.js"></script><script src="total-control.js?v=tactical-map"></script></body></html>

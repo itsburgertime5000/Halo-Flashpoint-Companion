@@ -45,6 +45,7 @@
     }
     for (const select of document.querySelectorAll('[data-zone]')) {
       select.value = state.zones[select.dataset.zone];
+      select.dataset.owner = select.value;
       select.disabled = state.ended;
     }
     for (const button of document.querySelectorAll('[data-team]')) button.disabled = state.ended || (button.dataset.delta === '-1' && state[button.dataset.team] === 0);

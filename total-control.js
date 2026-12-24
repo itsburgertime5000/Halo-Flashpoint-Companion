@@ -24,6 +24,7 @@
     fn();
     save();
   }
+  const weapons = new Set(['D3','G4','B5','E6']);
   const deployment = new Set(['A1','B1','G1','H1','A8','B8','G8','H8']);
   const spawner = createItemSpawner({
     grid:get('board'), current:() => state, change, log:() => {},
@@ -57,14 +58,18 @@
         const zone = zones.indexOf(cell);
         const count = (state.items || []).filter(item => item === cell).length;
         const tile = document.createElement('div');
-        tile.className = zone >= 0 ? 'tile zone' : 'tile';
+        tile.className = 'tile';
+        if (zone >= 0) tile.classList.add('zone','active');
+        if (deployment.has(cell)) tile.classList.add(row === 1 ? 'red-deploy' : 'blue-deploy');
         tile.dataset.cell = cell;
         if (count && !state.ended) {
           tile.setAttribute('role','button');
           tile.tabIndex = 0;
           tile.setAttribute('aria-label','Pick up one item at ' + cell);
         }
-        tile.innerHTML = '<small>' + cell + '</small>' + (names[zone] || '') + itemTokenMarker(count);
+        const objective = zone >= 0 ? '<span class="zone-letter">'+names[zone]+'</span><span class="zone-overlay" aria-hidden="true"></span>' : '';
+        const weapon = weapons.has(cell) ? '<span class="weapon">W</span>' : '';
+        tile.innerHTML = '<span class="coord">'+cell+'</span>' + objective + weapon + itemTokenMarker(count);
         tiles.push(tile);
       }
     }

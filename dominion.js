@@ -53,30 +53,46 @@
   }
   function render() {
     $('round').textContent='Round '+game.round+' of 8';
-    teams.forEach(t=>$(t).textContent=t.toUpperCase()+' '+game[t]+' VP');
-    $('status').textContent=game.ended ? (game.blue===game.red?'Draw':(game.blue>game.red?'Blue':'Red')+' wins') : '';
+    for (const team of teams) {
+      $(team+'-score').textContent = game[team];
+      $(team+'-meter').style.width = Math.min(game[team]*5,100)+'%';
+    }
+    for (const button of document.querySelectorAll('[data-delta]')) {
+      button.disabled = game.ended || (button.dataset.delta === '-1' && !game[button.dataset.team]);
+    }
+    $('status').textContent=game.ended ? (game.blue===game.red?'Draw':(game.blue>game.red?'Blue':'Red')+' wins') : '● IN PROGRESS';
     $('end').disabled=game.ended;
     $('undo').disabled=!history.length;
     $('zones').innerHTML=Object.entries(game.zones).map(([name,z])=>{
       const owner=z.owner;
       const enemy=owner==='red'?'blue':'red';
-      const inputs=teams.map(t=>'<label>'+t+' <input type="number" min="0" step="1" aria-label="'+name+' '+t+' models" data-team="'+t+'" value="'+z[t]+'" '+(game.ended?'disabled':'')+'></label>').join('');
+      const majority = z.red === z.blue ? (z.red ? 'tie' : '') : (z.red > z.blue ? 'red' : 'blue');
+      const presence = teams.includes(majority) && z.red && z.blue ? majority+'-mixed' : majority;
+      const controlling = !z.fort && teams.includes(majority) ? majority : owner;
+      const choices = [['','Empty'],['red','Red'],['blue','Blue'],['tie','Tied · both present'],['red-mixed','Red majority · contested'],['blue-mixed','Blue majority · contested']];
+      const options = choices.map(([value,label]) =>
+        '<option value="'+value+'" '+(presence === value ? 'selected' : '')+'>'+label+'</option>').join('');
       const fort=owner && owner===z.eligible && !z.fort && z[owner]>0 && !z[enemy] && !game.ended;
       const reward=game.round===6 && z.fort && !game.rewards[owner] && !game.ended;
-      return '<div class="zone-row" data-zone="'+name+'"><strong>'+name+' · '+(owner||'Neutral')+(z.fort?' · Fortified':'')+'</strong>'+inputs+
+      return '<div data-zone="'+name+'"><label>'+name+' · '+(controlling || 'Neutral')+(z.fort?' · Fortified':'')+
+        '<select data-presence data-owner="'+controlling+'" '+(game.ended?'disabled':'')+'>'+options+'</select></label>'+
         (fort?'<button class="smallbtn" data-fort>Fortify</button>':'')+
         (reward?'<button class="smallbtn" data-reward>Place weapon token</button>':'')+
         (game.rewards[owner]===name?'Weapon token awarded':'')+'</div>';
     }).join('');
-    $('kills').innerHTML=game.round<6?'':teams.map(t=>'<button class="smallbtn" data-kill="'+t+'" '+(game.ended?'disabled':'')+'>'+t.toUpperCase()+' kill +1 VP</button>').join('');
     renderBoard();
     spawner.render(game.ended);
   }
   $('zones').onchange=e=>{
     const input=e.target;
-    if(!input.dataset.team)return;
+    if(!input.matches('[data-presence]'))return;
     const z=game.zones[input.closest('[data-zone]').dataset.zone];
-    change(()=>{z[input.dataset.team]=Math.max(0,Math.floor(Number(input.value)||0));});
+    change(()=>{
+      for (const team of teams) {
+        if (input.value.endsWith('-mixed')) z[team] = input.value.startsWith(team) ? 2 : 1;
+        else z[team] = Number(input.value === team || input.value === 'tie');
+      }
+    });
   };
   $('zones').onclick=e=>{
     if(!e.target.matches('[data-fort],[data-reward]'))return;
@@ -87,10 +103,29 @@
       else game.rewards[z.owner]=name;
     });
   };
-  $('kills').onclick=e=>{
-    const team=e.target.dataset.kill;
-    if(team)change(()=>{game[team]++;game.ended=game[team]>=20;});
-  };
+  const mapPanel = $('map-panel');
+  const openMap = $('open-map');
+  function setMapOpen(open) {
+    mapPanel.inert = !open;
+    mapPanel.classList.toggle('is-open', open);
+    document.querySelector('main').inert = open;
+    document.body.classList.toggle('map-opened', open);
+    $('map-backdrop').hidden = !open;
+    openMap.setAttribute('aria-expanded', String(open));
+    (open ? $('close-map') : openMap).focus();
+  }
+  openMap.onclick = () => setMapOpen(true);
+  $('close-map').onclick = $('map-backdrop').onclick = () => setMapOpen(false);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !mapPanel.inert) setMapOpen(false);
+  });
+  for (const button of document.querySelectorAll('[data-delta]')) {
+    button.onclick = () => change(() => {
+      const team = button.dataset.team;
+      game[team] += Number(button.dataset.delta);
+      game.ended = game[team] >= 20;
+    });
+  }
   $('end').onclick=()=>change(()=>{
     for(const z of Object.values(game.zones)){
       if(!z.fort && z.red!==z.blue)z.owner=z.red>z.blue?'red':'blue';

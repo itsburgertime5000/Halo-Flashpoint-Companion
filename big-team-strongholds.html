@@ -2,11 +2,9 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Big Team Strongholds · Halo: Flashpoint</title>
 <link rel="stylesheet" href="husky-mission.css"><link rel="stylesheet" href="shared-theme.css"><link rel="stylesheet" href="item-spawn.css">
+<link rel="stylesheet" href="zone-controls.css">
 <style>
 .panel {margin-bottom:16px}
-.zones {display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}
-.zones label {display:grid;gap:6px;font-weight:800;font-size:13px}
-.zones select {min-height:44px;padding:8px;color:inherit;background:#203547;border:1px solid #496579;border-radius:8px}
 .scroll-map {overflow-x:auto}
 #board{display:grid;grid-template-columns:repeat(16,1fr);min-width:640px;border:1px solid #677687}.tile{position:relative;aspect-ratio:1;border:1px solid #566273;background:#30383c;display:grid;place-items:center;font-weight:850}.tile small{position:absolute;top:1px;left:2px;font:9px system-ui;color:#fff}.tile.blue{background:#214b70}.tile.red{background:#672e36}.tile.zone{background:#756546}
 </style></head><body><main class="shell strongholds">
@@ -54,4 +52,4 @@
     <div class="scroll-map" tabindex="0" aria-label="Scenario map, columns A through P"><div id="board"></div></div><p>Red and blue mark deployment areas. Numbered areas are scoring zones. W marks weapon spawns. R marks respawn points at the board edges.</p>
   </div>
 </aside>
-<script src="item-spawn.js"></script><script src="big-team-strongholds.js?v=score-cards"></script></body></html>
+<script src="item-spawn.js"></script><script src="big-team-strongholds.js?v=zone-colours"></script></body></html>
