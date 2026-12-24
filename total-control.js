@@ -78,6 +78,22 @@
     get('extend').hidden = !(state.ended && state.round === 8 && Math.max(state.Red,state.Blue) < 3);
     get('undo').disabled = !history.length;
   }
+  const mapPanel = get('map-panel');
+  const openMap = get('open-map');
+  function setMapOpen(open) {
+    mapPanel.inert = !open;
+    mapPanel.classList.toggle('is-open', open);
+    document.querySelector('main').inert = open;
+    document.body.classList.toggle('map-opened', open);
+    get('map-backdrop').hidden = !open;
+    openMap.setAttribute('aria-expanded', String(open));
+    (open ? get('close-map') : openMap).focus();
+  }
+  openMap.onclick = () => setMapOpen(true);
+  get('close-map').onclick = get('map-backdrop').onclick = () => setMapOpen(false);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !mapPanel.inert) setMapOpen(false);
+  });
   get('end').onclick = () => change(() => {
     if (state.round === 8 && !state.overtime) state.ended = true;
     else state.round++;
