@@ -21,9 +21,12 @@
   const spawner = createItemSpawner({grid: document.getElementById("board"), current:() => state, change, log:() => {},
     forbidden:cell => Boolean(deployment(cell)), respawns:new Set(), columns});
   function render() {
-    get('round').textContent = 'Round ' + state.round + ' of 8';
-    get('status').textContent = state.outcome;
-    get('seeds').textContent = 'Power Seeds in play: ' + (state.spawned - state.returned) + ' · Returned: ' + state.returned + ' / 2';
+    get('round').textContent = 'ROUND ' + String(state.round).padStart(2,'0') + ' / 08';
+    get('status').textContent = state.outcome || '● IN PROGRESS';
+    get('status').classList.toggle('over', Boolean(state.outcome));
+    get('returned').textContent = state.returned;
+    get('seed-meter').style.width = (50 * state.returned) + '%';
+    get('seeds').textContent = 'Power Seeds in play: ' + (state.spawned - state.returned);
     for (const id of ['north','south','deposit','end','eliminate']) get(id).disabled = Boolean(state.outcome);
     get('deposit').disabled ||= state.spawned === state.returned || state.returned >= 2;
     get('undo').disabled = !history.length;
@@ -41,6 +44,22 @@
     spawner.render(state.outcome);
   }
   for (const id of ['north','south']) get(id).onchange = () => change(() => {state[id] = get(id).checked;});
+  const mapPanel = get('map-panel');
+  const openMap = get('open-map');
+  function setMapOpen(open) {
+    mapPanel.inert = !open;
+    mapPanel.classList.toggle('is-open', open);
+    document.querySelector('main').inert = open;
+    document.body.classList.toggle('map-opened', open);
+    get('map-backdrop').hidden = !open;
+    openMap.setAttribute('aria-expanded', String(open));
+    (open ? get('close-map') : openMap).focus();
+  }
+  openMap.onclick = () => setMapOpen(true);
+  get('close-map').onclick = get('map-backdrop').onclick = () => setMapOpen(false);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !mapPanel.inert) setMapOpen(false);
+  });
   get('deposit').onclick = () => change(() => {state.returned++;});
   get('end').onclick = () => change(() => {
     state.spawned += Number(state.north) + Number(state.south);
