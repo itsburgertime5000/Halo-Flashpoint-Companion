@@ -1,23 +1,57 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Big Team Strongholds · Halo: Flashpoint</title>
-<link rel="stylesheet" href="shared-theme.css"><link rel="stylesheet" href="item-spawn.css">
+<link rel="stylesheet" href="husky-mission.css"><link rel="stylesheet" href="shared-theme.css"><link rel="stylesheet" href="item-spawn.css">
 <style>
-*{box-sizing:border-box}body{margin:0}.strongholds section{background:var(--hf-panel);border:1px solid var(--hf-border);border-radius:16px;padding:clamp(14px,3vw,26px);margin:16px 0}
-h2{margin:0 0 12px}.actions,.scores,.zones{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.scores>div,.zones label{padding:12px;background:#253548;border-radius:8px}.zones select{margin-left:8px;padding:8px}.scroll-map{overflow-x:auto}
-#board{display:grid;grid-template-columns:repeat(16,1fr);min-width:640px;border:1px solid #677687}.tile{position:relative;aspect-ratio:1;border:1px solid #566273;background:#30383c;display:grid;place-items:center;font-weight:850}.tile small{position:absolute;top:1px;left:2px;font:9px system-ui;color:#fff}.tile.blue{background:#214b70}.tile.red{background:#672e36}.tile.zone{background:#756546}.rules{max-width:76ch;line-height:1.55}
+.panel {margin-bottom:16px}
+.zones {display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}
+.zones label {display:grid;gap:6px;font-weight:800;font-size:13px}
+.zones select {min-height:44px;padding:8px;color:inherit;background:#203547;border:1px solid #496579;border-radius:8px}
+.scroll-map {overflow-x:auto}
+#board{display:grid;grid-template-columns:repeat(16,1fr);min-width:640px;border:1px solid #677687}.tile{position:relative;aspect-ratio:1;border:1px solid #566273;background:#30383c;display:grid;place-items:center;font-weight:850}.tile small{position:absolute;top:1px;left:2px;font:9px system-ui;color:#fff}.tile.blue{background:#214b70}.tile.red{background:#672e36}.tile.zone{background:#756546}
 </style></head><body><main class="shell strongholds">
 <nav class="site-nav" aria-label="Game modes"><a class="site-brand" href="index.html"><b>✦</b> HALO: FLASHPOINT · COMPANION</a><div class="site-links"><a href="index.html">Home</a><a href="generator-raid.html">Generator Raid</a><a href="big-team-invasion.html">Big Team Invasion</a><a href="big-team-strongholds.html" aria-current="page">Big Team Strongholds</a><a href="dominion.html">Dominion</a><a href="husky-oddball.html">Husky Oddball</a><a href="husky-king-of-the-hill.html">King of the Hill</a><a href="husky-strongholds.html">Strongholds</a><a href="husky-siege.html">Siege</a><a href="total-control.html">Total Control</a></div></nav>
-<header class="top"><h1>Big Team Strongholds</h1><p class="subtitle">Control four zones and score victory points over six rounds.</p><a class="smallbtn map-open" href="#scenario-map">▦ Open Map</a></header>
-<section><h2 id="round"></h2><p id="status" role="status"></p><div class="scores">
-<div>Red <strong id="red-score">0</strong> VP <button class="smallbtn" data-team="red" data-delta="1">+1 VP</button> <button class="smallbtn" data-team="red" data-delta="-1">−1 VP</button></div>
-<div>Blue <strong id="blue-score">0</strong> VP <button class="smallbtn" data-team="blue" data-delta="1">+1 VP</button> <button class="smallbtn" data-team="blue" data-delta="-1">−1 VP</button></div></div>
-<p>Select the team with more models in each zone at the end of the round. Leave tied or empty zones uncontrolled.</p><div class="zones">
+<header class="top">
+  <div><h1>BIG TEAM <span>STRONGHOLDS</span></h1><div class="subtitle">Zeta Halo · 6 rounds · First to 50 Victory Points</div></div>
+  <div class="top-actions"><button class="smallbtn map-open" type="button" id="open-map" aria-controls="map-panel" aria-expanded="false">▦ Open Map</button><button class="smallbtn" id="undo">↶ Undo</button><button class="smallbtn" id="reset">New Game</button></div>
+</header>
+<section class="mission">
+  <div><div class="mission-title" id="round"></div><div class="mission-sub">Record kill VP with the team buttons. End Round awards points for controlled zones.</div></div>
+  <div class="mission-actions"><div class="status" id="status" role="status"></div><button class="roundbtn" id="end">END ROUND →</button></div>
+</section>
+<section class="scoring" aria-label="Team scores">
+  <article class="score red" aria-label="Red Fireteam">
+    <div class="score-title">RED · FIRETEAM <small>TO 50 VP</small></div>
+    <div class="score-num"><output id="red-score">0</output><small> / 50 VP</small></div>
+    <div class="score-bar" aria-hidden="true"><i id="red-meter"></i></div>
+    <div class="score-quick"><button data-team="red" data-delta="1">+1 VP</button><button data-team="red" data-delta="-1">−1 VP</button></div>
+  </article>
+  <article class="score blue" aria-label="Blue Fireteam">
+    <div class="score-title">BLUE · FIRETEAM <small>TO 50 VP</small></div>
+    <div class="score-num"><output id="blue-score">0</output><small> / 50 VP</small></div>
+    <div class="score-bar" aria-hidden="true"><i id="blue-meter"></i></div>
+    <div class="score-quick"><button data-team="blue" data-delta="1">+1 VP</button><button data-team="blue" data-delta="-1">−1 VP</button></div>
+  </article>
+</section>
+<section class="panel"><h2>Zone control</h2>
+<p>Select the team with more models in each zone. Leave tied or empty zones uncontrolled.</p>
+<div class="zones">
 <label>Top · 3 VP <select data-zone="top"><option value="">Uncontrolled</option><option value="red">Red</option><option value="blue">Blue</option></select></label>
 <label>Left · 2 VP <select data-zone="left"><option value="">Uncontrolled</option><option value="red">Red</option><option value="blue">Blue</option></select></label>
 <label>Right · 2 VP <select data-zone="right"><option value="">Uncontrolled</option><option value="red">Red</option><option value="blue">Blue</option></select></label>
 <label>Bottom · 3 VP <select data-zone="bottom"><option value="">Uncontrolled</option><option value="red">Red</option><option value="blue">Blue</option></select></label></div>
-<p>Use the score buttons to track kill VP manually.</p><div class="actions"><button class="smallbtn" id="end">End round</button><button class="smallbtn" id="undo">Undo</button><button class="smallbtn" id="reset">New game</button></div></section>
-<section><h2 id="scenario-map" tabindex="-1">Scenario map</h2><div class="scroll-map" tabindex="0" aria-label="Scenario map, columns A through P"><div id="board"></div></div><p>Red and blue mark deployment areas. Numbered areas are scoring zones. W marks weapon spawns. R marks respawn points at the board edges.</p><div class="item-spawner"></div></section>
-<section class="rules"><h2>Scenario rules</h2><p>Each zone covers 2×2 cubes to the full height of any stack. At the end of each round, the team with more models in a zone scores its listed VP. Tied or empty zones score no points.</p><p>Each enemy model killed scores 1 VP, or 2 VP when playing without respawns. The game lasts up to six rounds or until a team scores 50 VP.</p></section>
-</main><script src="item-spawn.js"></script><script src="big-team-strongholds.js"></script></body></html>
+</section>
+<section class="panel rules"><h2>Scenario rules</h2><p>Each zone covers 2×2 cubes to the full height of any stack. At the end of each round, the team with more models in a zone scores its listed VP. Tied or empty zones score no points.</p><p>Each enemy model killed scores 1 VP, or 2 VP when playing without respawns. The game lasts up to six rounds or until a team scores 50 VP.</p></section>
+</main>
+<div class="backdrop" id="map-backdrop" hidden></div>
+<aside class="sidebar" id="map-panel" role="dialog" aria-modal="true" aria-labelledby="map-title" inert>
+  <div class="sidebar-header">
+    <h2 id="map-title">Big Team Strongholds Map</h2>
+    <button class="close" id="close-map" type="button" aria-label="Close map">×</button>
+  </div>
+  <div class="sidebar-scroll">
+    <section class="item-spawner" aria-label="Item spawns"></section>
+    <div class="scroll-map" tabindex="0" aria-label="Scenario map, columns A through P"><div id="board"></div></div><p>Red and blue mark deployment areas. Numbered areas are scoring zones. W marks weapon spawns. R marks respawn points at the board edges.</p>
+  </div>
+</aside>
+<script src="item-spawn.js"></script><script src="big-team-strongholds.js?v=score-cards"></script></body></html>

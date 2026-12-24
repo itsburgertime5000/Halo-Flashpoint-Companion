@@ -36,9 +36,13 @@
   const deployment = cell => 'ABC'.includes(cell[0]) ? 'red' : 'NOP'.includes(cell[0]) ? 'blue' : '';
   const spawner = createItemSpawner({grid:get('board'), current:() => state, change, log:() => {}, forbidden:cell => Boolean(deployment(cell)), respawns:new Set(Object.keys(respawns)), columns});
   function render() {
-    get('round').textContent = 'Round ' + state.round + ' of 6';
-    get('status').textContent = state.ended ? state.red === state.blue ? 'Draw' : (state.red > state.blue ? 'Red' : 'Blue') + ' team wins' : 'In progress';
-    for (const team of ['red','blue']) get(team + '-score').textContent = state[team];
+    get('round').textContent = 'ROUND ' + String(state.round).padStart(2, '0') + ' / 06';
+    get('status').textContent = state.ended ? state.red === state.blue ? 'Draw' : (state.red > state.blue ? 'Red' : 'Blue') + ' team wins' : '● IN PROGRESS';
+    get('status').classList.toggle('over', state.ended);
+    for (const team of ['red','blue']) {
+      get(team + '-score').textContent = state[team];
+      get(team + '-meter').style.width = Math.min(100, state[team] * 2) + '%';
+    }
     for (const select of document.querySelectorAll('[data-zone]')) {
       select.value = state.zones[select.dataset.zone];
       select.disabled = state.ended;
@@ -61,6 +65,22 @@
   }
   for (const select of document.querySelectorAll('[data-zone]')) select.onchange = () => change(() => {state.zones[select.dataset.zone] = select.value;});
   for (const button of document.querySelectorAll('[data-team]')) button.onclick = () => change(() => {state[button.dataset.team] += Number(button.dataset.delta);});
+  const mapPanel = get('map-panel');
+  const openMap = get('open-map');
+  function setMapOpen(open) {
+    mapPanel.inert = !open;
+    mapPanel.classList.toggle('is-open', open);
+    document.querySelector('main').inert = open;
+    document.body.classList.toggle('map-opened', open);
+    get('map-backdrop').hidden = !open;
+    openMap.setAttribute('aria-expanded', String(open));
+    (open ? get('close-map') : openMap).focus();
+  }
+  openMap.onclick = () => setMapOpen(true);
+  get('close-map').onclick = get('map-backdrop').onclick = () => setMapOpen(false);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !mapPanel.inert) setMapOpen(false);
+  });
   get('end').onclick = () => change(() => {
     for (const zone of Object.keys(values)) {
       const team = state.zones[zone];
